@@ -1,0 +1,376 @@
+DingZhen | Third-party build records | SHA-256
+
+The two package generations are compared per architecture. Build flags come from the 1.0.6 candidate.
+An upstream archive alone is not the complete corresponding source of a vendor binary.
+Library file names indicate presence, not use. Additional statically linked libraries may be present.
+
+======================================================================
+macOS arm64
+======================================================================
+
+Packages checked
+8a7735e8fc3bffb69e52ad54b868667f8a5d5d6fbb324cd7e8feeabca8d5b26e  DingZhen-1.0.5-macOS-arm64.dmg
+27bf0fabdbf1537bc695affd3efd94401e7397d3ca375496677e0af3b762fd0e  DingZhen-1.0.6-macOS-arm64.dmg
+
+Recorded build environment (1.0.6)
+Python 3.11.15
+pillow 12.3.0
+reportlab 5.0.0
+pymediainfo 7.0.1
+tkinterdnd2 0.6.2
+pyinstaller 6.21.0
+charset-normalizer 3.4.9
+psutil 7.2.2
+fonttools 4.63.0
+
+FFmpeg / ffprobe
+https://formulae.brew.sh/formula/ffmpeg
+https://ffmpeg.org/releases/ffmpeg-8.1.2.tar.xz
+464beb5e7bf0c311e68b45ae2f04e9cc2af88851abb4082231742a74d97b524c  ffmpeg-8.1.2.tar.xz
+Upstream release key FCF986EA15E6E293A5644F10B4322F04D67658D8
+
+4a1dbcc5faa0aa5a24c6bac0bd9c4dd9a3a597001d99fc567c8e0b7863915311  ffmpeg (both versions)
+ffmpeg version 8.1.2 Copyright (c) 2000-2026 the FFmpeg developers
+built with Apple clang version 21.0.0 (clang-2100.0.123.102)
+configuration: --prefix=/opt/homebrew/Cellar/ffmpeg/8.1.2_1 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gpl --enable-libsvtav1 --enable-libopus --enable-libx264 --enable-libmp3lame --enable-libdav1d --enable-libvmaf --enable-libvpx --enable-libx265 --enable-openssl --enable-videotoolbox --enable-audiotoolbox --enable-neon
+
+3b77e9a6b849dfc7f8d621f7c96df9c3656150d6e57ec1e243f85e40040505ea  ffprobe (both versions)
+ffprobe version 8.1.2 Copyright (c) 2007-2026 the FFmpeg developers
+built with Apple clang version 21.0.0 (clang-2100.0.123.102)
+configuration: --prefix=/opt/homebrew/Cellar/ffmpeg/8.1.2_1 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gpl --enable-libsvtav1 --enable-libopus --enable-libx264 --enable-libmp3lame --enable-libdav1d --enable-libvmaf --enable-libvpx --enable-libx265 --enable-openssl --enable-videotoolbox --enable-audiotoolbox --enable-neon
+
+Native libraries and font files in 1.0.6 (SHA-256, path relative to bundle)
+ab5fdc161b2302eb62d8e5f980721eb4ee919f366ac0bf446dd3e070ea65316d  Contents/Frameworks/PIL/__dot__dylibs/libXau.6.dylib
+0b7aacdff68c1b2a25609ce2f9ca87d6ec3527c55dc44b98b12a9e054bae0dbd  Contents/Frameworks/PIL/__dot__dylibs/libavif.16.4.2.dylib
+d9bff700c2b05dd6acf2bc649463a40fd293ae4f2983ab4575a3a48ac6311991  Contents/Frameworks/PIL/__dot__dylibs/libbrotlicommon.1.2.0.dylib
+cf8625968bf5a9be3ef00b80da192841074fd93ae0c82b4c742b03f6a0cf830f  Contents/Frameworks/PIL/__dot__dylibs/libbrotlidec.1.2.0.dylib
+79199eb08cc6fc7a8dc115291ba6b98f814cc057c4bbe9201b88e7d5b1140b8f  Contents/Frameworks/PIL/__dot__dylibs/libfreetype.6.dylib
+685636d067bd1aa2d2902526956a5ac48db0d31026d4ef577389f90f8cc52d17  Contents/Frameworks/PIL/__dot__dylibs/libharfbuzz.0.dylib
+83b3cb05a18a6c311f96b215e36fdc06194ead5c75cee3a8dff66a88fae1bbe7  Contents/Frameworks/PIL/__dot__dylibs/libjpeg.62.4.0.dylib
+5e7fe2b82a9c4065fd1bad44f45ef14c417a43d9f0d33b73571e6ff7d70a4a1d  Contents/Frameworks/PIL/__dot__dylibs/liblcms2.2.dylib
+0b6e47ec238da79191d6a780b7e7957dd251e7a337ae751e9bf90164f778b1ff  Contents/Frameworks/PIL/__dot__dylibs/liblzma.5.dylib
+799d3b2df04744f092378c0411510c51829cecc3420e78339d5b384d3e5cb845  Contents/Frameworks/PIL/__dot__dylibs/libopenjp2.2.5.4.dylib
+60dc87eaf48f1b1b2d4a956005b3e8d8b4e258ec9de623afd0d28979ff821225  Contents/Frameworks/PIL/__dot__dylibs/libpng16.16.dylib
+04f424cee191ed92a2675edd060efb667a0e9f0ee21db156f14b2066a8794afd  Contents/Frameworks/PIL/__dot__dylibs/libsharpyuv.0.dylib
+75fefe3a32a3ce3736b5599c68a27f740489aa157fe2454ad63e346a3d1a3d49  Contents/Frameworks/PIL/__dot__dylibs/libtiff.6.dylib
+7eb21d47e03ebd47986a547c1731a70db51f06d0b7af4fa659f6f3ac1eb8828d  Contents/Frameworks/PIL/__dot__dylibs/libwebp.7.dylib
+c39b6fbe5794e9c9f7f935057ccaad6ee2c75a0fdfe24313ef1195e5c44f3333  Contents/Frameworks/PIL/__dot__dylibs/libwebpdemux.2.dylib
+5d657600da37437995c76c61cc37105d12f7f3cfe8d3faeb8926d676b46de32b  Contents/Frameworks/PIL/__dot__dylibs/libwebpmux.3.dylib
+80105b8f1211a964c53e8294c8ed4295ff4f2074cc0a583e77568000aaf48bd2  Contents/Frameworks/PIL/__dot__dylibs/libxcb.1.1.0.dylib
+da218f81bc0abd4f199c8a94d605c1b17c3cf442321d9725f27afd52ebd938d1  Contents/Frameworks/PIL/__dot__dylibs/libz.1.3.1.zlib-ng.dylib
+34fb961ae8e71dbb21bd7773a144d80330f3c4f19a5db64c28d0b13c9dfbb44b  Contents/Frameworks/PIL/_avif.cpython-311-darwin.so
+1a760025dedc32c64bdef8c8712219ecbef1a9786f5d3f20057df12f8be6da88  Contents/Frameworks/PIL/_imaging.cpython-311-darwin.so
+f14f59bdfd462f8554b31c829e23a49ee1a73d7a0e7d6692c59c4d7e4996d4e8  Contents/Frameworks/PIL/_imagingcms.cpython-311-darwin.so
+a961a2076f7c09495b4cf5c87f80ba87d4ff230f096d6381ac387fb23da7523e  Contents/Frameworks/PIL/_imagingft.cpython-311-darwin.so
+903bdfb38f16a896de61638d62ab7b57b8fce1aa767ec9fc826ed2977889922f  Contents/Frameworks/PIL/_imagingmath.cpython-311-darwin.so
+66525bc8ef23ca09a42bf14a7f592e2f39b05137da6e613c48d120ce7ea301cd  Contents/Frameworks/PIL/_imagingtk.cpython-311-darwin.so
+72aaeb8a08df5010544d78e96e1c4c94a832bf997048491f61bebd91a93544b5  Contents/Frameworks/PIL/_webp.cpython-311-darwin.so
+ce33ff524aa00cefacb447f864084fbff5aa282eae8ee34358734a77c6e6266b  Contents/Frameworks/Python.framework/Versions/3.11/Python
+87dfb30de04ef7285e89670d73eda1a78b72ae9ff0ce311a0244ad5be278b55d  Contents/Frameworks/_tkinter.cpython-311-darwin.so
+f9b7a973d9df3d50a6a925a1a4c290cb6aec1bd4f598182af10ce439abf7db36  Contents/Frameworks/ada92cb5d92a588d1b93__mypyc.cpython-311-darwin.so
+4900c6054c3a67c7d12844ddd4b7666bfc22c7c1a19632fd52ca7c367302b242  Contents/Frameworks/charset_normalizer/cd.cpython-311-darwin.so
+a6683897e7fa95c33072344d71ca8e120f7345481dd4192403ff1ee7f85bb666  Contents/Frameworks/charset_normalizer/md.cpython-311-darwin.so
+085bd3d0d3576c70905c2611bffeba2445bac9e25e4e0d54bc93706748dfb2d4  Contents/Frameworks/libcrypto.3.dylib
+d510f2d3754d8d7b4c82b91e5365d734e368c3d9d8fed4e8d6cbd8f9633eab92  Contents/Frameworks/libmpdec.4.dylib
+ae28169eda3723620054b1466f6bfb5774c88aaabe79757d710e0080ec78fee5  Contents/Frameworks/libsqlite3.dylib
+ea1847485601c001ced25ba1536926ba7b8f7ae797adaa1f36442741726d6319  Contents/Frameworks/libssl.3.dylib
+ae53f6ed43e0b6e050e0619d1ea2569914ecdd95a639bc40a3f2d76772c15734  Contents/Frameworks/libtcl8.6.dylib
+564fd24448a2af92ce71b669cb8a7b70e52db638f72a841b8b54841ea356e47c  Contents/Frameworks/libtk8.6.dylib
+c23bb122f509bf7d81f471ce17a49779a1d1d3fe4f9086d476fb2e165931dfcf  Contents/Frameworks/pymediainfo/libmediainfo.0.dylib
+017ad29bfd8925ce75807ad0e124ad319e1d7ee24dc9b235305293da900b136f  Contents/Frameworks/python3__dot__11/lib-dynload/_bisect.cpython-311-darwin.so
+c870770f63a752b6ecd05e90d5fb928d3775cc7721772a3aa1273869aedcc127  Contents/Frameworks/python3__dot__11/lib-dynload/_blake2.cpython-311-darwin.so
+db41d58a063637b428d675c173cd5c9abb2fd3aae7a588c51ab34774b2abd45d  Contents/Frameworks/python3__dot__11/lib-dynload/_bz2.cpython-311-darwin.so
+528aeaa3214ae5d6fff98353fd8687d3364b61ce8e9b92a21dd9f8cdf70d9455  Contents/Frameworks/python3__dot__11/lib-dynload/_codecs_cn.cpython-311-darwin.so
+a0488d07d46ab4627ec720eb402c1a7541dd07e1cee246216de3c905acfd4c55  Contents/Frameworks/python3__dot__11/lib-dynload/_codecs_hk.cpython-311-darwin.so
+0ba9e7187f63285378aa7f282d69802ff6b10173b4aaab09b7a6c7c073e6ae0b  Contents/Frameworks/python3__dot__11/lib-dynload/_codecs_iso2022.cpython-311-darwin.so
+2325dc43a60ffa6129b24748164f0c089619083191d4aa0d76bb3dc81cd6eb7f  Contents/Frameworks/python3__dot__11/lib-dynload/_codecs_jp.cpython-311-darwin.so
+c14dd00c9bfe336e1360c5dd98cdc4d12ac397487a368ed6d6d55bff2fcb2238  Contents/Frameworks/python3__dot__11/lib-dynload/_codecs_kr.cpython-311-darwin.so
+8c5b51d0189a2b770cedf6df4a3bfe1efba4d4809dd5d8c2205113a253062e24  Contents/Frameworks/python3__dot__11/lib-dynload/_codecs_tw.cpython-311-darwin.so
+462042f68fcf4f8a2f1993536cb6fa2e501c688831437824c2d3a260e0d480ce  Contents/Frameworks/python3__dot__11/lib-dynload/_contextvars.cpython-311-darwin.so
+efdd218ee01f40afb5449a2c53f7c3f6e5171d42bf35a844f0eeecba695d2478  Contents/Frameworks/python3__dot__11/lib-dynload/_csv.cpython-311-darwin.so
+02f8deab101e3aa2a861ab28304cd3d38a5b6e9ecce865bb3732db3b78c45833  Contents/Frameworks/python3__dot__11/lib-dynload/_ctypes.cpython-311-darwin.so
+71ecda3a0f41b4ea6b2317aee9a703c22d689c7e897c94e8dbfdd2b50aee56ba  Contents/Frameworks/python3__dot__11/lib-dynload/_datetime.cpython-311-darwin.so
+99649223a14792ce93bcbf4429e3dfe0cfd74971013eb6a9e73119388b4904f1  Contents/Frameworks/python3__dot__11/lib-dynload/_decimal.cpython-311-darwin.so
+c2263011ed7c0a7b685c8672d00a93acbadce8970403a25f3b6d0e020c047566  Contents/Frameworks/python3__dot__11/lib-dynload/_elementtree.cpython-311-darwin.so
+65cc966eeb0c0d1372fc7d95851f665bb53d75efe612569e06aa22875c005114  Contents/Frameworks/python3__dot__11/lib-dynload/_hashlib.cpython-311-darwin.so
+660ec15e310f89dbca853c8a615c178332c9906ad80ea699cef96ada1c7796ac  Contents/Frameworks/python3__dot__11/lib-dynload/_heapq.cpython-311-darwin.so
+4a133039c3fdec488561bbb14552249096658877a9b8ecefc268583be86dce6f  Contents/Frameworks/python3__dot__11/lib-dynload/_json.cpython-311-darwin.so
+6243df4d0c76015d00d8089cd4dce3edebb1af42652395205e57441a514d4bfd  Contents/Frameworks/python3__dot__11/lib-dynload/_lzma.cpython-311-darwin.so
+8030a73c7691539617c99fdec8b5723e0980823430f816fb7c0a72f2bb4b6615  Contents/Frameworks/python3__dot__11/lib-dynload/_md5.cpython-311-darwin.so
+5d0c71152acf182588623d573b813f4323329b9be65265f1b6bdbdb24ad881b2  Contents/Frameworks/python3__dot__11/lib-dynload/_multibytecodec.cpython-311-darwin.so
+12878220d8d2958ad751d6de11d1843ab2eee1d2d587b6888e3e909f43b560b4  Contents/Frameworks/python3__dot__11/lib-dynload/_multiprocessing.cpython-311-darwin.so
+b555a7fd2abc0a081d3a7153916b9a5be5329ce65f768829b4dce3e907423d70  Contents/Frameworks/python3__dot__11/lib-dynload/_opcode.cpython-311-darwin.so
+f069a42ee7a6306ecc38fb1a649fe5f563fc61edc5863c3f46443afcfc66fdc0  Contents/Frameworks/python3__dot__11/lib-dynload/_pickle.cpython-311-darwin.so
+fc5fb3aba3bdd7b31fc4e78dde2f1dd4b5b03fb71a83552b586667b8bdcba936  Contents/Frameworks/python3__dot__11/lib-dynload/_posixshmem.cpython-311-darwin.so
+13992857b71b06cd01bb4ce294f17a4c2c8e44edb9d7629c922ce578cb5ab8c1  Contents/Frameworks/python3__dot__11/lib-dynload/_posixsubprocess.cpython-311-darwin.so
+0dc65041b4a654745756a8bf69545663c0ba6d531d64f8de2fc17ca2da346965  Contents/Frameworks/python3__dot__11/lib-dynload/_queue.cpython-311-darwin.so
+92286e8ed430e586435fcfb0dc0f80f8e77386e55dd936f7f09291599bd97590  Contents/Frameworks/python3__dot__11/lib-dynload/_random.cpython-311-darwin.so
+582afa3285591b8ecf91c6effcf3531b3d29cbdb6d4d65b86f1407b9d4c8baec  Contents/Frameworks/python3__dot__11/lib-dynload/_scproxy.cpython-311-darwin.so
+8214ed333626d5122710d180c5e82b655a099d16db134cf0e8ff5f9d5eb573be  Contents/Frameworks/python3__dot__11/lib-dynload/_sha1.cpython-311-darwin.so
+325de28edd7acd5d683eb8538fa142b3d153f0e19b17855cd5cb56c13cac493c  Contents/Frameworks/python3__dot__11/lib-dynload/_sha256.cpython-311-darwin.so
+719bb2c2086edbfc7384cdff385cdb3187c1846680a6a6952aea5230b57eca8c  Contents/Frameworks/python3__dot__11/lib-dynload/_sha3.cpython-311-darwin.so
+8b231e4e9c4ad2d6578ea0188ef7f8828572b84f154918b7b146512454ed8b96  Contents/Frameworks/python3__dot__11/lib-dynload/_sha512.cpython-311-darwin.so
+b14daed3e018b357f87564a4c188f2262ec508b05fc63b38d247685125949f08  Contents/Frameworks/python3__dot__11/lib-dynload/_socket.cpython-311-darwin.so
+c387be0b7656279c119c204cb4e6dfdfbc46efe37b71d5fd1c652525fda8be07  Contents/Frameworks/python3__dot__11/lib-dynload/_sqlite3.cpython-311-darwin.so
+115844a7301b0eec8b8d9ea5e272b77fc17580bba0695a6998708ec161703e95  Contents/Frameworks/python3__dot__11/lib-dynload/_ssl.cpython-311-darwin.so
+855cb9b613dce0a70ddccd37f6bb7d73ed1d8e0053f5c1895b27ffe8319caa5b  Contents/Frameworks/python3__dot__11/lib-dynload/_statistics.cpython-311-darwin.so
+9db50092245ba246e0a0f6ce9b2d2feadb3f9e72b29310876d75b7b0511e0444  Contents/Frameworks/python3__dot__11/lib-dynload/_struct.cpython-311-darwin.so
+3c5ba43c8d57b9b348229af2ea66d429d151790cc54826a1506ede8f696b2de8  Contents/Frameworks/python3__dot__11/lib-dynload/_typing.cpython-311-darwin.so
+e6589eaf53d7e75138e8dfeb635cbdf3c96715bae85dd05423a54b27a819d19b  Contents/Frameworks/python3__dot__11/lib-dynload/array.cpython-311-darwin.so
+d65b934768bcbf23a4f217ad475b0b33815550e74a11f4462c66d8be25631d3e  Contents/Frameworks/python3__dot__11/lib-dynload/binascii.cpython-311-darwin.so
+81fd81a21670664e098d08aa96d12646d865a924188dd230c4dcdfc1244acf5c  Contents/Frameworks/python3__dot__11/lib-dynload/fcntl.cpython-311-darwin.so
+c8def26765a88e7c4841d74d09077eb7af9c41a8e2fb67ad5ba4251d78a7f7a8  Contents/Frameworks/python3__dot__11/lib-dynload/grp.cpython-311-darwin.so
+341eae3f3913178e8994aeba68648f99d855c96f95fc7db91e535df37cd000dc  Contents/Frameworks/python3__dot__11/lib-dynload/math.cpython-311-darwin.so
+6f2fc241f0f3433fd71abf3ad936d32a36426ccd778f97ac9a8be2f336b68fc9  Contents/Frameworks/python3__dot__11/lib-dynload/mmap.cpython-311-darwin.so
+263552f7a4e54bf310c4adc23c2dadf95a4e1defed34b34fdb971fb4ac959a2a  Contents/Frameworks/python3__dot__11/lib-dynload/pyexpat.cpython-311-darwin.so
+cdfe9b7f8d0dd1f156e889523bd3c2673e6ea15889f86e290a97e66fda18b836  Contents/Frameworks/python3__dot__11/lib-dynload/readline.cpython-311-darwin.so
+e3fb6f53e692b2ee2f28fdbf4285bb20b6a1904715ee54054559f45696426edb  Contents/Frameworks/python3__dot__11/lib-dynload/resource.cpython-311-darwin.so
+18dfcdc75a715f89555551cecb3b41b20c64a3b84e3473ca2e56d8a7fe0254ec  Contents/Frameworks/python3__dot__11/lib-dynload/select.cpython-311-darwin.so
+d6872531d47341421fac11d08f6e8408919f400bcd3662055b11485000a11aa3  Contents/Frameworks/python3__dot__11/lib-dynload/termios.cpython-311-darwin.so
+d88f50da9ff32d34bf0abd49d8a851ee9b364dfea29cb3dde4ebb9019e49cb0b  Contents/Frameworks/python3__dot__11/lib-dynload/unicodedata.cpython-311-darwin.so
+6b09664cfe6dc3df6a2ce4d3a774fb05cc76a61fa82483376f69558f6a68ba16  Contents/Frameworks/python3__dot__11/lib-dynload/zlib.cpython-311-darwin.so
+9b32c93a7a6699fc79cfd33090644064651d0e63e0a3eedc5fa688d3b3786c32  Contents/Frameworks/tkinterdnd2/tkdnd/osx-arm64-tcl9/libtcl9tkdnd2.10.1.dylib
+fa70e85a8ece849ae98bbc4fcdd90b4e38b3f7dc5ccf87f7765103126ed1525f  Contents/Frameworks/tkinterdnd2/tkdnd/osx-arm64/libtkdnd2.10.1.dylib
+61c8e78df1dac0099f58f5e1f2945f1ae5d606c950f431b6b6f3ca4bc00ab8e0  Contents/Frameworks/tkinterdnd2/tkdnd/osx-x64/libtkdnd2.9.4.dylib
+497c83dbeb6d951d38f9889e7b11272e8f8e489503aba8c8e6be78047249e8fc  Contents/MacOS/lib/libSvtAv1Enc.4.2.0.dylib
+7e0065f23053a027bf89fa9a4d58ec9b3a0a43f8b18b05058260613844bb96cb  Contents/MacOS/lib/libavcodec.62.28.102.dylib
+f484f6de5965f0bd378ed3b8a9fd981b5e6724d57f70dd89a14f97b336240f7e  Contents/MacOS/lib/libavdevice.62.3.102.dylib
+1c7c7171a353cd89643fe0aa6507bebd1b11aa8b9b04cdf843bbc40533296550  Contents/MacOS/lib/libavfilter.11.14.102.dylib
+7a2480a873dd1fb0dbe6e6b8f66f444d704d3c4663e1a0c25a46a456c4a28675  Contents/MacOS/lib/libavformat.62.12.102.dylib
+549c2e63f1aeed9527d0fb7aee2fb8e8d68464534f3d57778264738a711aea98  Contents/MacOS/lib/libavutil.60.26.102.dylib
+6ad1a59425ec5091cb9cfe7a07b3893b528a9cba6396e65da1444432f47739f8  Contents/MacOS/lib/libcrypto.3.dylib
+57c577419ab068b45faeb60fd278b63c7a497c6c80a462fd3c08739f4903ad73  Contents/MacOS/lib/libdav1d.7.dylib
+40b302f4758a29d9ffdf10596b883ec968eebb6a0ad2661f740e35d0717850de  Contents/MacOS/lib/libmp3lame.0.dylib
+efb71fb9b20f4eda00e302b36b569e0fec951af9c3d85483c4902d0db1753355  Contents/MacOS/lib/libmpg123.0.dylib
+2647a935d67f39455cd748fe3765cddf772ee46133dcb9f92e38c7e1b7f3c399  Contents/MacOS/lib/libopus.0.dylib
+e10cbf8220ed9e65d51afb99b1de4ef86b7f3931bcb96d728708f03b0419e930  Contents/MacOS/lib/libssl.3.dylib
+bba066d3cca4e156957f7c51c4a74802511c12444ce505fdf1740d39441ab8d6  Contents/MacOS/lib/libswresample.6.3.102.dylib
+e177f1b78f2870e361026384d978d905af749751796fc3df16c9da4d77532985  Contents/MacOS/lib/libswscale.9.5.102.dylib
+772090805264fe8917a7ca6f1d8bbd191658a2e0bdd45b51963a3326e7c04a23  Contents/MacOS/lib/libvmaf.3.dylib
+d8170765a11d18c3e743a96c8c3306bbab45c3ed8584cf2be0f90d20aadaf557  Contents/MacOS/lib/libvpx.12.dylib
+f210bae5f79acac28617c936ec842b966f37cfde4be0e1080df9d13a15e65446  Contents/MacOS/lib/libx264.165.dylib
+20f05e069873c484eb61abd2c9a5c1bb7db81113baa1c0a5e7e7cf6202535850  Contents/MacOS/lib/libx265.216.dylib
+7ff67c9eda02fc751f5ca04394109c38b2d723e105506e58141fc9363662d6ba  Contents/Resources/reportlab/fonts/DarkGarden.sfd
+3633d5aed5c0fc3ec9302ee6995d0bb87a2926793ede5bb654287d9cb896ec95  Contents/Resources/reportlab/fonts/DarkGardenMK.pfb
+c4c45690b345435b2cba52ecabe275f05e49b389b39fe68ad03afbb551288d3d  Contents/Resources/reportlab/fonts/Vera.ttf
+fca0d4eeac1ced7e75e1b2274c869a351d2d83b5ed1f61d249e7bcc477c33ebe  Contents/Resources/reportlab/fonts/VeraBI.ttf
+cc037385e4d55bfde89b13e03091ee93bf40c0c52ddd391ff031ab276f13b8e9  Contents/Resources/reportlab/fonts/VeraBd.ttf
+2adc684d518f45232c4ad1f56522f5a82a6904c31940373e1b7030beee20fb3a  Contents/Resources/reportlab/fonts/VeraIt.ttf
+612e88946ff22cecdd6e345a50ab1d6c25a32ef4bf6e78f011aa4de2d7548f4d  Contents/Resources/reportlab/fonts/_a______.pfb
+6e82ebb42171beb805fbd4449232e426c477456df8b24105211e6199fbc6ba3b  Contents/Resources/reportlab/fonts/_ab_____.pfb
+a97afdf8376caa6b16030e8a6d1a3f67e60073590e9f360a3b1f2d754ab9d5ff  Contents/Resources/reportlab/fonts/_abi____.pfb
+74e2be79b1fd7a30f0ea90ed9ab89c33ade49e3265d50a09a6e87d51c5ba1583  Contents/Resources/reportlab/fonts/_ai_____.pfb
+adb1bfed9e866577583d93735cf16ca8d3357c2a71784ee13b4d9287299bb258  Contents/Resources/reportlab/fonts/_eb_____.pfb
+04e6345bec4bd6fb2c64b31565dc14a77f0e4cd8b2fdca16b9f8f4fc29582cd1  Contents/Resources/reportlab/fonts/_ebi____.pfb
+33aba9a62aae5b96d3e78255e1b0652dc16ae30686044bd7fe801b624346a7b6  Contents/Resources/reportlab/fonts/_ei_____.pfb
+d9cbbcd211300fdfac5317450832d6ece542afbda1015fef9df40e8a350a5029  Contents/Resources/reportlab/fonts/_er_____.pfb
+8d36db66b2f0ded4f84cb3cd9d5d4c7ca4b692648c80539bf9bd83af14ee1a22  Contents/Resources/reportlab/fonts/callig15.pfb
+fd5b34ad7c63d10278b25a6e763968fb0fde969985419f404205fa267a27c68c  Contents/Resources/reportlab/fonts/cob_____.pfb
+d128fc4ac784bb28383e169f9638629b06078a90adbc1b8d7e4e9f44d893f6f1  Contents/Resources/reportlab/fonts/cobo____.pfb
+1de587f0ca79deef99a738f9f7875d062f85ef5103b6526ceda53a47961aea13  Contents/Resources/reportlab/fonts/com_____.pfb
+676de5e6e1c302875218c733c33ba9a9b8283b0deafb92b5f94c5f0be24d4f77  Contents/Resources/reportlab/fonts/coo_____.pfb
+4df8840ec8382efa2c06bda01e31e1a5a975cd46e13f7c0b0be696a8542f1ba0  Contents/Resources/reportlab/fonts/hb-test.ttf
+b0480c6f9cee6bb87c1ae159a89a8a9d1ffa46e0ab70461fdf2fc291e2c94b4a  Contents/Resources/reportlab/fonts/sy______.pfb
+d9710cadd1fd895563601dbfd339291eeff72199eb5e93f654dcc7235269790b  Contents/Resources/reportlab/fonts/zd______.pfb
+ba8f3996fad32c042bf1f474a08b7452f252060882dc4de5a97ec389209e2301  Contents/Resources/reportlab/fonts/zx______.pfb
+1182fcc2fb887713fb954a804f83fae3417c27b6929ecb07c5034dac24586e8b  Contents/Resources/reportlab/fonts/zy______.pfb
+607d8879049ff60671844d9077d1a87b00ffb50cec88aa3556b6e0deb1b3943e  Contents/Resources/tkinterdnd2/tkdnd/linux-arm64-tcl9/libtcl9tkdnd2.10.1.so
+1e8d65c431fb24f0808bb1f32f2a50c0751168511960dadcd6283a9b8fbb1f8d  Contents/Resources/tkinterdnd2/tkdnd/linux-arm64/libtkdnd2.10.1.so
+e5c345820a5dd075c8a13a9f6fd0d5d4a97da82aee1913d8c825ed765d388abc  Contents/Resources/tkinterdnd2/tkdnd/linux-x64-tcl9/libtcl9tkdnd2.10.1.so
+e75606e077235e74d5aaf85dabf2bfa3a5f6fd48d31afe8f21a93dc36e2d2bbd  Contents/Resources/tkinterdnd2/tkdnd/linux-x64/libtkdnd2.10.1.so
+c721448703380162aecca3249719224f0ba5a04a32b192bd1a7a4e7a1aff6c2d  Contents/Resources/tkinterdnd2/tkdnd/win-arm64/libtkdnd2.10.1.dll
+a999f48c89e04845f10e861a5c06d846b7d6f3d86f4090f7c4503c35e50f0ee6  Contents/Resources/tkinterdnd2/tkdnd/win-x64-tcl9/libtkdnd2.10.1.dll
+d8e28ead60b627f5a0b65c677a9e76dc6a4777333ba1f0fb3543de4d65716bf9  Contents/Resources/tkinterdnd2/tkdnd/win-x64/libtkdnd2.10.1.dll
+de1b1ec189ac326e1f3a6d36405d7599de75a44b76d791036169896b86f04986  Contents/Resources/tkinterdnd2/tkdnd/win-x86-tcl9/libtkdnd2.10.1.dll
+c71a2c14942322241cd15c9cba21af82c647f1e92deba442aa254cf47691d87f  Contents/Resources/tkinterdnd2/tkdnd/win-x86/libtkdnd2.10.1.dll
+
+======================================================================
+macOS Intel beta
+======================================================================
+
+Packages checked
+ffb434f22571be76ee09631c7379387706bb0fd8499a4191360de469a50fd8de  DingZhen-1.0.5-macOS-Intel-beta.dmg
+122edcdf64096dfc290e234061b4c3cd4bd1b2dca7807aba47db3adb5d6b2a5b  DingZhen-1.0.6-macOS-Intel-beta.dmg
+
+Recorded build environment (1.0.6)
+Python 3.11.11
+pillow 12.3.0
+reportlab 5.0.0
+pymediainfo 7.0.1
+tkinterdnd2 0.6.2
+pyinstaller 6.21.0
+charset-normalizer 3.5.3
+
+FFmpeg / ffprobe
+https://evermeet.cx/ffmpeg/
+https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz
+1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433  ffmpeg-9.1.tar.xz
+Upstream release key FCF986EA15E6E293A5644F10B4322F04D67658D8
+
+248ca241fb65402a152995d7a25269e9013c631394788cee0cfa829475367271  ffmpeg (both versions)
+ffmpeg version 9.1-tessus  https://evermeet.cx/ffmpeg/  Copyright (c) 2000-2026 the FFmpeg developers
+built with Apple clang version 17.0.0 (clang-1700.6.4.2)
+configuration: --cc=/usr/bin/clang --prefix=/opt/ffmpeg --extra-version=tessus --enable-avisynth --enable-fontconfig --enable-gpl --enable-libaom --enable-libass --enable-libbluray --enable-libdav1d --enable-libfreetype --enable-libgsm --enable-libharfbuzz --enable-libmodplug --enable-libmp3lame --enable-libmysofa --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenh264 --enable-libopenjpeg --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvmaf --enable-libvo-amrwbenc --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxavs --enable-libxml2 --enable-libxvid --enable-libzimg --enable-libzmq --enable-libzvbi --enable-version3 --pkg-config-flags=--static --disable-ffplay
+
+b44511fd7027446f4328277889af7b609a952cdef5530d2a948d69ffbc73d1f9  ffprobe (both versions)
+ffprobe version 9.1-tessus  https://evermeet.cx/ffmpeg/  Copyright (c) 2007-2026 the FFmpeg developers
+built with Apple clang version 17.0.0 (clang-1700.6.4.2)
+configuration: --cc=/usr/bin/clang --prefix=/opt/ffmpeg --extra-version=tessus --enable-avisynth --enable-fontconfig --enable-gpl --enable-libaom --enable-libass --enable-libbluray --enable-libdav1d --enable-libfreetype --enable-libgsm --enable-libharfbuzz --enable-libmodplug --enable-libmp3lame --enable-libmysofa --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenh264 --enable-libopenjpeg --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvmaf --enable-libvo-amrwbenc --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxavs --enable-libxml2 --enable-libxvid --enable-libzimg --enable-libzmq --enable-libzvbi --enable-version3 --pkg-config-flags=--static --disable-ffplay
+
+Native libraries and font files in 1.0.6 (SHA-256, path relative to bundle)
+4bb0b3dd58befc9b14dcaac25e7f39b08af554ec611dde25f940ea76ed31c7b8  Contents/Frameworks/PIL/__dot__dylibs/libXau.6.dylib
+b16cf094ebd67d6abf4b25cd962d54e58d9a9d4e65c8100f6d9b6d51affe44c2  Contents/Frameworks/PIL/__dot__dylibs/libavif.16.4.2.dylib
+2a6ed5f18d42f2117fc012f0875890daca021f1e86b0fd5f98ebd5234a1114bd  Contents/Frameworks/PIL/__dot__dylibs/libbrotlicommon.1.2.0.dylib
+a4312c32b7a25320e9ebc94353a1c20c67a73bba210d2a1b12cb5576cbf70cc6  Contents/Frameworks/PIL/__dot__dylibs/libbrotlidec.1.2.0.dylib
+8a3b129f3740f8993a9f7db241e3fc66f8c03bdb37fc3bff79b7380005708f3c  Contents/Frameworks/PIL/__dot__dylibs/libfreetype.6.dylib
+17f392f2c69c5fdba042ad8d5feed6e5e7ef7a8a67f93ea9a389b753524de7a8  Contents/Frameworks/PIL/__dot__dylibs/libharfbuzz.0.dylib
+1969d534ff5739ce85743715b89c29e56ba65428d0002d1f4cc836e462f9aaea  Contents/Frameworks/PIL/__dot__dylibs/libjpeg.62.4.0.dylib
+5fb345bb7f70bfc30f805c03766b3269daf8f0c40ecdfa10b26abcc56145065f  Contents/Frameworks/PIL/__dot__dylibs/liblcms2.2.dylib
+d65819ebed62b9fa03b24839f260dcc73b78b10129808c90141d410300ab4cd2  Contents/Frameworks/PIL/__dot__dylibs/liblzma.5.dylib
+007ce75c721a7922f13aeaba733a1277bbeb0c7ae912fc321a64743c6e6f6f16  Contents/Frameworks/PIL/__dot__dylibs/libopenjp2.2.5.4.dylib
+8bf0f51dc72b436d7a0686f0da0ed0c04dc264a4f0289cb0422e111d82f17858  Contents/Frameworks/PIL/__dot__dylibs/libpng16.16.dylib
+96142b98881b958e8fc16022c664294e818ed297e956c48e52a3b87777a94135  Contents/Frameworks/PIL/__dot__dylibs/libsharpyuv.0.dylib
+82d375dcf97321240d0b7ea96adcfb11bbdf96b1bdf62cebede05900f1ac752f  Contents/Frameworks/PIL/__dot__dylibs/libtiff.6.dylib
+80d963597d7703061cb6bb8f324ecbe56ffe2562fc26a6aff4e4ba1475a8452f  Contents/Frameworks/PIL/__dot__dylibs/libwebp.7.dylib
+924597b7e8950a2bdfc160a37f2f996e95133b805fa7be00a7686e143c2837d0  Contents/Frameworks/PIL/__dot__dylibs/libwebpdemux.2.dylib
+2fd546d7a9f9a3c02183247b06495d67cb98a2cf7487689f7c015994fcc8023a  Contents/Frameworks/PIL/__dot__dylibs/libwebpmux.3.dylib
+7ddc28b125eb201d93c8889c81299f4d867f37feffd01a9981baea825e9534af  Contents/Frameworks/PIL/__dot__dylibs/libxcb.1.1.0.dylib
+fca2987f3b95c5aeacd25cdc66fd9a120d58d9029670faad0e7d8e97b675add8  Contents/Frameworks/PIL/__dot__dylibs/libz.1.3.1.zlib-ng.dylib
+f24124eafe94f8b41398ad31d6825900563424c4ec1f136093111f2b19196880  Contents/Frameworks/PIL/_avif.cpython-311-darwin.so
+34cd4d97eaf51af3507ebad9414b5ad54e706e31e1973374618eceb4979592e5  Contents/Frameworks/PIL/_imaging.cpython-311-darwin.so
+248cac7f407b6ce384d377d46d07a69f8db534492b7236424e16fc8c2d506ea0  Contents/Frameworks/PIL/_imagingcms.cpython-311-darwin.so
+cbf6d1c81fcbf066456ba1892f1cb6774c06b163cd7e2f5170eed85666331dad  Contents/Frameworks/PIL/_imagingft.cpython-311-darwin.so
+35cadb16b9a569821cf38a7cfd60800fac2a59392c398cdfd9370616d6eed11e  Contents/Frameworks/PIL/_imagingmath.cpython-311-darwin.so
+575b81010563cdec0880195118a8fe922d164aab0e18ef391ed867df6b228161  Contents/Frameworks/PIL/_imagingtk.cpython-311-darwin.so
+03054173bcac844579fbcf34c32e7b75bb35c311506472844c199e8642b162d2  Contents/Frameworks/PIL/_webp.cpython-311-darwin.so
+1a271fca9412112c7292e2571d5cfd4325fbfb2d522123214fc2dff8ef9ddbbf  Contents/Frameworks/charset_normalizer/cd.cpython-311-darwin.so
+8149647bda900558e803d10d7b6c034148a031ee2bcf52c748d3d982c7eb2004  Contents/Frameworks/charset_normalizer/md.cpython-311-darwin.so
+3e2d15eade2ea1c2d656b0dd75c78837701daef96d8abe5923cb3cca0e497bd2  Contents/Frameworks/libpython3.11.dylib
+0a21f1b4451bae1f32a1e4982b9584eaac29dc3fb2cfd25e7f920f4af2cf6e44  Contents/Frameworks/pymediainfo/libmediainfo.0.dylib
+1d45759ada0c26f8d0420485213e4b189cb7b340e878df1f635aefc812ee1237  Contents/Frameworks/tkinterdnd2/tkdnd/osx-x64/libtkdnd2.9.4.dylib
+7ff67c9eda02fc751f5ca04394109c38b2d723e105506e58141fc9363662d6ba  Contents/Resources/reportlab/fonts/DarkGarden.sfd
+3633d5aed5c0fc3ec9302ee6995d0bb87a2926793ede5bb654287d9cb896ec95  Contents/Resources/reportlab/fonts/DarkGardenMK.pfb
+c4c45690b345435b2cba52ecabe275f05e49b389b39fe68ad03afbb551288d3d  Contents/Resources/reportlab/fonts/Vera.ttf
+fca0d4eeac1ced7e75e1b2274c869a351d2d83b5ed1f61d249e7bcc477c33ebe  Contents/Resources/reportlab/fonts/VeraBI.ttf
+cc037385e4d55bfde89b13e03091ee93bf40c0c52ddd391ff031ab276f13b8e9  Contents/Resources/reportlab/fonts/VeraBd.ttf
+2adc684d518f45232c4ad1f56522f5a82a6904c31940373e1b7030beee20fb3a  Contents/Resources/reportlab/fonts/VeraIt.ttf
+612e88946ff22cecdd6e345a50ab1d6c25a32ef4bf6e78f011aa4de2d7548f4d  Contents/Resources/reportlab/fonts/_a______.pfb
+6e82ebb42171beb805fbd4449232e426c477456df8b24105211e6199fbc6ba3b  Contents/Resources/reportlab/fonts/_ab_____.pfb
+a97afdf8376caa6b16030e8a6d1a3f67e60073590e9f360a3b1f2d754ab9d5ff  Contents/Resources/reportlab/fonts/_abi____.pfb
+74e2be79b1fd7a30f0ea90ed9ab89c33ade49e3265d50a09a6e87d51c5ba1583  Contents/Resources/reportlab/fonts/_ai_____.pfb
+adb1bfed9e866577583d93735cf16ca8d3357c2a71784ee13b4d9287299bb258  Contents/Resources/reportlab/fonts/_eb_____.pfb
+04e6345bec4bd6fb2c64b31565dc14a77f0e4cd8b2fdca16b9f8f4fc29582cd1  Contents/Resources/reportlab/fonts/_ebi____.pfb
+33aba9a62aae5b96d3e78255e1b0652dc16ae30686044bd7fe801b624346a7b6  Contents/Resources/reportlab/fonts/_ei_____.pfb
+d9cbbcd211300fdfac5317450832d6ece542afbda1015fef9df40e8a350a5029  Contents/Resources/reportlab/fonts/_er_____.pfb
+8d36db66b2f0ded4f84cb3cd9d5d4c7ca4b692648c80539bf9bd83af14ee1a22  Contents/Resources/reportlab/fonts/callig15.pfb
+fd5b34ad7c63d10278b25a6e763968fb0fde969985419f404205fa267a27c68c  Contents/Resources/reportlab/fonts/cob_____.pfb
+d128fc4ac784bb28383e169f9638629b06078a90adbc1b8d7e4e9f44d893f6f1  Contents/Resources/reportlab/fonts/cobo____.pfb
+1de587f0ca79deef99a738f9f7875d062f85ef5103b6526ceda53a47961aea13  Contents/Resources/reportlab/fonts/com_____.pfb
+676de5e6e1c302875218c733c33ba9a9b8283b0deafb92b5f94c5f0be24d4f77  Contents/Resources/reportlab/fonts/coo_____.pfb
+4df8840ec8382efa2c06bda01e31e1a5a975cd46e13f7c0b0be696a8542f1ba0  Contents/Resources/reportlab/fonts/hb-test.ttf
+b0480c6f9cee6bb87c1ae159a89a8a9d1ffa46e0ab70461fdf2fc291e2c94b4a  Contents/Resources/reportlab/fonts/sy______.pfb
+d9710cadd1fd895563601dbfd339291eeff72199eb5e93f654dcc7235269790b  Contents/Resources/reportlab/fonts/zd______.pfb
+ba8f3996fad32c042bf1f474a08b7452f252060882dc4de5a97ec389209e2301  Contents/Resources/reportlab/fonts/zx______.pfb
+1182fcc2fb887713fb954a804f83fae3417c27b6929ecb07c5034dac24586e8b  Contents/Resources/reportlab/fonts/zy______.pfb
+
+======================================================================
+Windows x64
+======================================================================
+
+Packages checked
+a9f1a8c6daf6982282fd35e6d2a71faef485ca0c4302855376b1d47467a657cb  DingZhen-1.0.5-Windows-x64.zip
+86309e858c2f6b8cb96b73758e7eceb27bddd15d5ccb148083efc585ba5a8894  DingZhen-1.0.6-Windows-x64.zip
+
+Recorded build environment (1.0.6)
+Python 3.12.10
+pillow 13.0.0
+reportlab 5.1.3
+pymediainfo 7.0.1
+tkinterdnd2 0.7.0
+pyinstaller 6.22.3
+charset-normalizer 3.5.3
+
+FFmpeg / ffprobe
+https://www.gyan.dev/ffmpeg/builds/
+https://ffmpeg.org/releases/ffmpeg-8.1.1.tar.xz
+b6863adde98898f42602017462871b5f6333e65aec803fdd7a6308639c52edf3  ffmpeg-8.1.1.tar.xz
+Upstream release key FCF986EA15E6E293A5644F10B4322F04D67658D8
+
+228d7a8556258de907fdb55f36850078ebc7680b84ec30d84ea02e99bec1d1eb  ffmpeg.exe (both versions)
+ffmpeg version 8.1.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers
+built with gcc 15.2.0 (Rev13, Built by MSYS2 project)
+configuration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-cairo --enable-fontconfig --enable-iconv --enable-gnutls --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-zlib --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-sdl2 --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxvid --enable-libaom --enable-libopenjpeg --enable-libvpx --enable-mediafoundation --enable-libass --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-dxva2 --enable-d3d11va --enable-d3d12va --enable-ffnvcodec --enable-libvpl --enable-nvdec --enable-nvenc --enable-vaapi --enable-openal --enable-libgme --enable-libopenmpt --enable-libopencore-amrwb --enable-libmp3lame --enable-libtheora --enable-libvo-amrwbenc --enable-libgsm --enable-libopencore-amrnb --enable-libopus --enable-libspeex --enable-libvorbis --enable-librubberband
+
+0fde260f5abd35c9cafd96f594cc76365a780c1b73a90e35b6a3409ea1db1bf0  ffprobe.exe (both versions)
+ffprobe version 8.1.1-essentials_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers
+built with gcc 15.2.0 (Rev13, Built by MSYS2 project)
+configuration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-cairo --enable-fontconfig --enable-iconv --enable-gnutls --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-zlib --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-sdl2 --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxvid --enable-libaom --enable-libopenjpeg --enable-libvpx --enable-mediafoundation --enable-libass --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-dxva2 --enable-d3d11va --enable-d3d12va --enable-ffnvcodec --enable-libvpl --enable-nvdec --enable-nvenc --enable-vaapi --enable-openal --enable-libgme --enable-libopenmpt --enable-libopencore-amrwb --enable-libmp3lame --enable-libtheora --enable-libvo-amrwbenc --enable-libgsm --enable-libopencore-amrnb --enable-libopus --enable-libspeex --enable-libvorbis --enable-librubberband
+
+Native libraries and font files in 1.0.6 (SHA-256, path relative to bundle)
+3c31d65c8b3b4c91ac2838d5c843a6b2479d775b6904fe654d60b56d41772411  _internal/PIL/_avif.cp312-win_amd64.pyd
+7140f56d38dd6cd51512f8122386bcb914c5df2a82eb5f719c973527d9213cee  _internal/PIL/_imaging.cp312-win_amd64.pyd
+2640857cace64d69735bdcaa3987e9ad70f85168abc1a8662079c77ac44b5301  _internal/PIL/_imagingcms.cp312-win_amd64.pyd
+985228f6086171978abb5d04f2f625c489fdc9d7f0a92f2077a621ff184a599e  _internal/PIL/_imagingft.cp312-win_amd64.pyd
+e1c87f73e96d2269395624d03b3808300f4b0f795f5fad1ecc3d1492e5dcc7c2  _internal/PIL/_imagingtk.cp312-win_amd64.pyd
+bb9c64d38a6e4857bd3358e14dbe6cf3a4593b1efcd1185fdba1ef8931550896  _internal/PIL/_webp.cp312-win_amd64.pyd
+c77de90cad749087a0c5dc5e19d78d24f6ef44e7e5ac19b8420cfc0cea62395d  _internal/_asyncio.pyd
+65f610646d10d5babea080e060d244b546ec52c54012e5e937dc72dcc2e2e7bc  _internal/_bz2.pyd
+0e56107a891100535f2da79d85a5ae65ff1227b4765bd108f8593ac1a1110d81  _internal/_ctypes.pyd
+aeacfead2befcc0768063a037bb64bd32109ae09cb144e5f571b04dd7965db9d  _internal/_decimal.pyd
+5009a9a53c03ef8387443b5cf6ce08e5c3a79727466a0b931c5bbca915bf89ca  _internal/_elementtree.pyd
+03d233dbace599168eaffec823de6ed7beec8c2a4ebfe9b8a3d8e042a59af3ba  _internal/_hashlib.pyd
+e3deecc1f59a3b811c608861decd84de1e8df8bafd5e2b39188861318c5a38cf  _internal/_lzma.pyd
+2c636df7059cb0dd7e978dd735c7c5c8ddb09cf94754cf9e232296b96c5c545a  _internal/_multiprocessing.pyd
+662126ff80c3a1b4cedf74074029c12ae4743e6d3b37376e39ac70aacb7d4d3c  _internal/_overlapped.pyd
+48e76e0ad63f6932b4a77b5819f41c1e7595636ca8d9e824f0943a14b8bb5035  _internal/_queue.pyd
+3efa4636cf9e350856f6927d67a4c2564bf9bd2758a00bbf17d3aece5b60016d  _internal/_socket.pyd
+64b51df2805c58b023a875e8ae3be7ac7f61ef664f32ca6c90f6315da47ef0bc  _internal/_sqlite3.pyd
+0bc527d2dbc50009f43b2ed5d5982c4f63f4b647647ffa9eda612dcda80f6040  _internal/_ssl.pyd
+ed2f7b2c9984032cfb046923b45bb745f6e819730c086e559777665b45e8390e  _internal/_tkinter.pyd
+a980f1e7a29842bd946863fc2693fbeb555a9dc0f9e1630dfed9a2fcdef3ece2  _internal/_wmi.pyd
+88ace577a9c51061cb7d1a36babbbefa48212fadc838ffde98fdfff60de18386  _internal/api-ms-win-core-console-l1-1-0.dll
+1bd81dfd19204b44662510d9054852fb77c9f25c1088d647881c9b976cc16818  _internal/api-ms-win-core-datetime-l1-1-0.dll
+591358eb4d1531e9563ee0813e4301c552ce364c912ce684d16576eabf195dc3  _internal/api-ms-win-core-debug-l1-1-0.dll
+d56ce7b1cd76108ad6c137326ec694a14c99d48c3d7b0ace8c3ff4d9bcee3ce8  _internal/api-ms-win-core-errorhandling-l1-1-0.dll
+91d249d7bc0e38ef6bcb17158b1fdc6dd8888dc086615c9b8b750b87e52a5fb3  _internal/api-ms-win-core-fibers-l1-1-0.dll
+fc9d86cec621383eab636ebc87ddd3f5c19a3cb2a33d97be112c051d0b275429  _internal/api-ms-win-core-fibers-l1-1-1.dll
+1ca895aba4e7435563a6b43e85eba67a0f8c74aa6a6a94d0fc48fa35535e2585  _internal/api-ms-win-core-file-l1-1-0.dll
+4cadbc0c39da7c6722206fdcebd670abe5b8d261e7b041dd94f9397a89d1990d  _internal/api-ms-win-core-file-l1-2-0.dll
+93c624b366ba16c643fc8933070a26f03b073ad0cf7f80173266d67536c61989  _internal/api-ms-win-core-file-l2-1-0.dll
+39095f59c41d76ec81bb2723d646fde4c148e7cc3402f4980d2ade95cb9c84f9  _internal/api-ms-win-core-handle-l1-1-0.dll
+8f105771b236dbcb859de271f0a6822ce1cb79c36988dd42c9e3f6f55c5f7eb9  _internal/api-ms-win-core-heap-l1-1-0.dll
+53b25e753ca785bf8b695d89dde5818a318890211dc992a89146f16658f0b606  _internal/api-ms-win-core-interlocked-l1-1-0.dll
+a9b13a1cd1b8c19b0c6b4afcd5bb0dd29c0e2288231ac9e6db8510094ce68ba6  _internal/api-ms-win-core-kernel32-legacy-l1-1-1.dll
+7f39ba298b41e4963047341288cab36b6a241835ee11ba4ad70f44dacd40906c  _internal/api-ms-win-core-libraryloader-l1-1-0.dll
+6ee44dd0d8510dc024c9f7c79b1b9fa88c987b26b6beb6653ddd11751c34e5dc  _internal/api-ms-win-core-localization-l1-2-0.dll
+0512a35316ec9180437f86696a84c5c06a7e4e82e050055a656e5bf9fca206f9  _internal/api-ms-win-core-memory-l1-1-0.dll
+c05f1fffe3b5a2738ea54ce9485cca026fb9635f982626fba1e1dcc531897273  _internal/api-ms-win-core-namedpipe-l1-1-0.dll
+c4eca98c3c67b6395d5b005b00ac1eb0318b86b23aa71035a44c2b1602befba9  _internal/api-ms-win-core-processenvironment-l1-1-0.dll
+5ccb89e93d67bc3288d4e84649c5346e66e15e3d7cd65d989daf3f4cb584be9a  _internal/api-ms-win-core-processthreads-l1-1-0.dll
+4ad565a8ba3ef0ea8ab87221ad11f83ee0bc844ce236607958406663b407333e  _internal/api-ms-win-core-processthreads-l1-1-1.dll
+7809160932f44e59b021699f5bc68799eb7293ee1fa926d6fcca3c3445302e61  _internal/api-ms-win-core-profile-l1-1-0.dll
+9dc1e91e71c7c054854bd1487cb4e6946d82c9f463430f1c4e8d1471005172b1  _internal/api-ms-win-core-rtlsupport-l1-1-0.dll
+60fc31d2a0c634412f529dba76af3b9bf991352877c6dae528186d3935704cfd  _internal/api-ms-win-core-string-l1-1-0.dll
+3a72b4f29f39a265d32ad12f0ce15dbf60129c840e10d84d427829ede45e78ad  _internal/api-ms-win-core-synch-l1-1-0.dll
+efc1e4460984a73cf47a3def033af1c8f3b1dbc1a56cd27781d3aacf3e3330cb  _internal/api-ms-win-core-synch-l1-2-0.dll
+b203d862ddef1dd62bf623fc866c7f7a9c317c1c2ae30d1f52cb41f955b5698e  _internal/api-ms-win-core-sysinfo-l1-1-0.dll
+2703635d835396afd0f138d7c73751afe7e33a24f4225d08c1690b0a371932c0  _internal/api-ms-win-core-sysinfo-l1-2-0.dll
+33f4fddc181066fce06b2227bded813f95e94ed1f3d785e982c6b6b56c510c57  _internal/api-ms-win-core-timezone-l1-1-0.dll
+6eda016742a6171205a387a14b3c0b331841567740376f56768f8c151724207d  _internal/api-ms-win-core-util-l1-1-0.dll
+9ad3b203a1c35de546e07b5d937f532bd3a2bd1728dc504ac51e8e8af45995a8  _internal/charset_normalizer/cd.cp312-win_amd64.pyd
+afd9899943bc8f3901599cb808c27d4e9abe8d4d67cd1731b5411ac96275b1ba  _internal/charset_normalizer/md.cp312-win_amd64.pyd
+ccfffddcd3defb8d899026298af9af43bc186130f8483d77e97c93233d5f27d7  _internal/libcrypto-3.dll
+eff52743773eb550fcc6ce3efc37c85724502233b6b002a35496d828bd7b280a  _internal/libffi-8.dll
+007142039f04d04e0ed607bda53de095e5bc6a8a10d26ecedde94ea7d2d7eefe  _internal/libssl-3.dll
+d615e193d1affcdbfe504e90d3621cbdcff94bf72b79d899126534507fd6d27a  _internal/pyexpat.pyd
+0b1fe249286901e57d4fc70a241322076f7b3e3d66324c30afdd3a70b66d1886  _internal/pymediainfo/MediaInfo.dll
+9a0e3435aaa680d868150f87ab3e388ad2eebc22f87e036155c7b4eda8cd2120  _internal/python312.dll
+d4d7181b11db0bd22a6cd5cda6f8583d1f5c77615fd0a6ca33350619d6e0438a  _internal/select.pyd
+8daa45684bf6688fca28d956b2e8942f2fa98f656675ce68e6d61dd869848a7a  _internal/sqlite3.dll
+b894e0c9a7d2b56f9f202de5044221cfc0938cbd9ffaca6b6793bba486e28081  _internal/tcl86t.dll
+3883976d6270c44cf43b0f4e3b925259a36c42f586680a93dfe6a3fdfb5b4939  _internal/tk86t.dll
+d04d033efb45cf683b04ebe23b383bf2ea743891e2a6474a957b41da9b496f30  _internal/tkinterdnd2/tkdnd/win-x64/libtkdnd2.10.3.dll
+208ee1cd3cbad0828433ca7246b05be2b1ff5569983d27d296c0b38888585488  _internal/unicodedata.pyd
+a3a9487dd7a27be0296731513a5c1d9005bd3acf5861ccbe0aabca3984f51c4f  _internal/zlib1.dll
+
+The referenced license texts and remaining gaps are described in THIRD_PARTY_NOTICES.md.
