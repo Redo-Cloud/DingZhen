@@ -9,10 +9,23 @@
 
 ## 先看一份报告
 
-| 缩略图模式 | 参数模式 | 照片页 |
-| :---: | :---: | :---: |
-| [![视频头、中、尾画面](contact-sheet-3.webp)](contact-sheet-3.webp) | [![单帧与详细技术参数](parameters-3.webp)](parameters-3.webp) | [![花絮、现场照和剧照](contact-sheet-37.webp)](contact-sheet-37.webp) |
-| 快速回顾拍了什么 | 核对技术参数 | 浏览当天的照片 |
+<table>
+  <tr>
+    <th width="33%">缩略图模式</th>
+    <th width="33%">参数模式</th>
+    <th width="33%">照片页</th>
+  </tr>
+  <tr>
+    <td align="center"><a href="contact-sheet-3.webp"><img width="244" alt="视频头、中、尾画面" src="contact-sheet-3.webp"></a></td>
+    <td align="center"><a href="parameters-3.webp"><img width="244" alt="单帧与详细技术参数" src="parameters-3.webp"></a></td>
+    <td align="center"><a href="contact-sheet-37.webp"><img width="244" alt="花絮、现场照和剧照" src="contact-sheet-37.webp"></a></td>
+  </tr>
+  <tr>
+    <td align="center">快速回顾拍了什么</td>
+    <td align="center">核对技术参数</td>
+    <td align="center">浏览当天的照片</td>
+  </tr>
+</table>
 
 点图片可放大。《海岸线 · DAY 03》是盯帧生成的示例报告，使用模拟拍摄数据和 AI 生成的演示照片。
 
