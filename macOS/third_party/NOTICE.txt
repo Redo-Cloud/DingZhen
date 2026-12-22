@@ -1,0 +1,10 @@
+盯帧 · 第三方组件说明
+本程序调用独立的 FFmpeg 和 FFprobe 可执行文件进行媒体探测与抽帧。
+FFmpeg © FFmpeg developers  https://ffmpeg.org/
+FFmpeg 8.1.2 二进制构建来源  https://formulae.brew.sh/formula/ffmpeg
+此构建启用 GPL 和 version3，详见 FFmpeg/COPYING.GPLv3、LICENSE.md 与构建参数。
+上游源码 https://ffmpeg.org/releases/ffmpeg-8.1.2.tar.xz
+SHA-256  464beb5e7bf0c311e68b45ae2f04e9cc2af88851abb4082231742a74d97b524c
+上游源码不含各供应商的额外依赖与构建改动。分发自建安装包前，请按所选组件的许可提供对应源码和声明。
+Python 及其他组件的许可见各自子目录。证书库由 certifi 提供。
+组件、许可和对应源码问题请联系 cloudrise@foxmail.com。

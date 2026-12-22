@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  DIT 素材报告工具 - macOS 签名 entitlements（build_mac.sh 模式 A 使用）
+
+  Python/tkinter 类 PyInstaller 应用在 Hardened Runtime 下的标配三件套：
+  - disable-library-validation：允许加载 bundle 内非 Apple 签名的 dylib
+    （pymediainfo 的 libmediainfo.dylib、tkinterdnd2 的 Tcl/Tk 扩展、ffmpeg 依赖 dylib 都靠它）
+  - allow-unsigned-executable-memory：Python 解释器需要可写可执行内存页
+  - allow-jit：保险项（ctypes 回调等场景）
+
+  缺少 disable-library-validation 时，公证能通过、但 app 一启动就
+  "dylib not valid for use in process" 崩溃——这是 PyInstaller 应用最常见的坑。
+-->
+<plist version="1.0">
+<dict>
+    <key>com.apple.security.cs.disable-library-validation</key>
+    <true/>
+    <key>com.apple.security.cs.allow-unsigned-executable-memory</key>
+    <true/>
+    <key>com.apple.security.cs.allow-jit</key>
+    <true/>
+</dict>
+</plist>

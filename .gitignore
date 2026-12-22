@@ -1,0 +1,17 @@
+**/.venv/
+**/__pycache__/
+*.py[cod]
+**/dist/
+**/build/
+*.log
+.DS_Store
+.env*
+sign_config.sh
+*.p12
+*.key
+macOS/*.spec
+Windows/bin/
+Windows/assets/app.ico
+Windows/assets/version.txt
+macOS/dmg_design/preview_dmg.png
+macOS/dmg_design/.bg.tiff
