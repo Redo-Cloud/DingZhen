@@ -115,7 +115,30 @@ def single_writer(path):
             yield True
 
 
-def check(directory, current, *, load=fetch, pause=time.sleep):
+def _newer(doc, current):
+    release = doc['releases'][target()]
+    if version(release['version']) > version(current):
+        return release
+
+
+def check_manual(directory, current, *, load=None):
+    """Bypass the daily cache. None means a verified non-newer release, errors propagate."""
+    path = Path(directory) / 'updates.json'
+    with single_writer(path) as owner:
+        if not owner:
+            raise BlockingIOError('update check in progress')
+        doc = validate((fetch if load is None else load)())
+        release = _newer(doc, current)
+        try:
+            save(path, doc)
+        except OSError:
+            pass  # A read-only profile must not prevent a valid check.
+        return release
+
+
+def check(directory, current, *, load=None, pause=time.sleep):
+    if load is None:
+        load = fetch
     path = Path(directory) / 'updates.json'
     doc = cached(path)
     if not doc:
@@ -142,6 +165,4 @@ def check(directory, current, *, load=fetch, pause=time.sleep):
                             pass
                         break
     if doc:
-        release = doc['releases'][target()]
-        if version(release['version']) > version(current):
-            return release
+        return _newer(doc, current)

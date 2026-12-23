@@ -74,4 +74,36 @@ class Rules(unittest.TestCase):
         m=Mock()
         assert not self.call(m) and not m.called
 
+ def test_manual_bypass(self):
+    self.call(lambda:manifest('1.0.6'))
+    newer=Mock(return_value=manifest('1.0.7'))
+    self.assertEqual(u.check_now(self.folder,load=newer)['version'],'1.0.7')
+    newer.assert_called_once()
+    offline=Mock(side_effect=TimeoutError)
+    self.assertEqual(self.call(offline)['version'],'1.0.7')
+    offline.assert_not_called()
+ def test_manual_error_preserves_good_cache(self):
+    self.call(manifest)
+    for bad in (Mock(side_effect=TimeoutError),Mock(return_value={})):
+        with self.assertRaises((KeyError,TimeoutError)):
+            u.check_now(self.folder,load=bad)
+        bad.assert_called_once()
+        self.assertEqual(self.call(bad)['version'],'1.0.7')
+ def test_manual_lock(self):
+    with u.single_writer(self.folder/'updates.json'):
+        load=Mock()
+        with self.assertRaises(u.CheckInProgress):
+            u.check_now(self.folder,load=load)
+        load.assert_not_called()
+ def test_manual_platforms(self):
+    doc=manifest()
+    for i,k in enumerate(u.PLATFORMS):
+        doc['releases'][k]['version']=f'1.0.{7+i}'
+    for k in u.PLATFORMS:
+        with patch.object(u,'target',return_value=k):
+            self.assertEqual(u.check_now(self.folder,load=lambda:doc),doc['releases'][k])
+ def test_manual_readonly(self):
+    with patch.object(u,'save',side_effect=OSError):
+        self.assertEqual(u.check_now(self.folder,load=manifest)['version'],'1.0.7')
+
 if __name__=='__main__':unittest.main(verbosity=2)

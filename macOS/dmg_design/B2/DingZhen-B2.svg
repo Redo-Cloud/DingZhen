@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-label="盯帧 · 场记板与眉眼">
+ <defs>
+ <linearGradient id="dzb" x1=".45" y1="0" x2=".55" y2="1"><stop offset="0" stop-color="#1085ff" stop-opacity="1"/><stop offset="0.48" stop-color="#045bf4" stop-opacity="1"/><stop offset="1" stop-color="#0032c6" stop-opacity="1"/></linearGradient>
+ <linearGradient id="dzface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset="0.64" stop-color="#fdfeff" stop-opacity="1"/><stop offset="1" stop-color="#edf5ff" stop-opacity="1"/></linearGradient>
+ <linearGradient id="dzeyes" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#003ac9" stop-opacity="1"/><stop offset="1" stop-color="#075cec" stop-opacity="1"/></linearGradient>
+ 
+ 
+ </defs>
+ <path d="M500 0 H690 C801 0 849 12 901 48 C964 91 1000 150 1000 301 V699 C1000 850 964 909 901 952 C849 988 801 1000 690 1000 H310 C199 1000 151 988 99 952 C36 909 0 850 0 699 V301 C0 150 36 91 99 48 C151 12 199 0 310 0 Z" fill="url(#dzb)"/>
+ 
+ <g>
+ <path d="M0 0 v-80 q0 -18 18 -18 H111.47500000000001 L197.925 0 Z
+ M290.875 0 l-86.45 -98 H359.12500000000006 L445.57500000000005 0 Z
+ M538.5250000000001 0 l-86.45 -98 H632 q18 0 18 18 v62 q0 18 -18 18 Z" transform="translate(175 394) rotate(-15)" fill="#fff"/>
+ <path d="M0 0 H197.925 l-86.45 86 H0 Z
+ M290.875 0 H445.57500000000005 l-86.45 86 H204.425 Z
+ M538.5250000000001 0 H638 q12 0 12 12 V86 H452.0750000000001 Z" transform="translate(175 382)" fill="#fff"/>
+ <path fill="url(#dzface)" d="M175 474 H825 V768 q0 58 -58 58 H233 q-58 0 -58 -58 Z"/>
+ </g>
+ 
+ 
+ <path fill="url(#dzeyes)" d="M495.65 618 a44 44 0 0 1 44 -44 h0 a44 44 0 0 1 44 44 V674 a44 44 0 0 1 -88 0 Z M663.35 618 a44 44 0 0 1 44 -44 h0 a44 44 0 0 1 44 44 V674 a44 44 0 0 1 -88 0 Z"/>
+ <path data-eye="left" data-room="82.320" data-start="476.250" data-end="603.050" d="M489.25 569.32 L590.05 592" fill="none" stroke="#003dce" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><path data-eye="right" data-room="54.250" data-start="643.950" data-end="770.750" d="M656.95 592 L757.75 569.32" fill="none" stroke="#003dce" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/></svg>

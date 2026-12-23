@@ -1,14 +1,7 @@
 #!/usr/bin/env python3
-"""盯帧·素材总览报告工具 - DMG 视觉设计资产生成
-
-产出（都在 dmg_design/ 下）：
-  app_icon.icns        从 app_icon_source.png 生成应用及挂载卷图标
-  app_icon_512.png     512px 预览
-  .bg.tiff             700×476 pt，含 1× 和 2× 图层
-
-用法：.venv/bin/python dmg_design/generate_assets.py
-改设计后重跑本脚本即可，build_mac.sh 会取用这里的产物。
-"""
+"""使用 B2 静态母版的已批准导出，不从历史预览图反推图标。"""
+import hashlib
+from pathlib import Path
 import os
 import shutil
 import sys
@@ -20,45 +13,55 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
-def make_icon():
-    source = os.path.join(HERE, "app_icon_source.png")
-    with Image.open(source) as master:
-        if master.width != master.height or master.width < 1024:
-            raise ValueError("图标源文件必须是至少 1024 像素的正方形")
-    for size in (512, 1024):
-        output = os.path.join(HERE, f"app_icon_{size}.png")
-        subprocess.run(["sips", "-Z", str(size), source, "--out", output],
-                       stdout=subprocess.DEVNULL, check=True)
+ROOT = Path(HERE)
+KIT = ROOT / 'B2'
+MASTER_SHA256 = 'd901a569f07471ec4dacf34f7985ad8ecc979f3148a1a3e4f39be11cf7db1688'
+EXPORTS = {
+    'app_icon_source.png': 'DingZhen-B2-2048.png',
+    'app_icon_512.png': 'DingZhen-B2-512.png',
+    'app_icon_1024.png': 'DingZhen-B2-1024.png',
+    'app_icon.icns': 'DingZhen.icns',
+}
 
-    iconset = os.path.join(HERE, "app_icon.iconset")
-    os.makedirs(iconset, exist_ok=True)
-    mapping = {
-        "icon_16x16.png": 16, "icon_16x16@2x.png": 32,
-        "icon_32x32.png": 32, "icon_32x32@2x.png": 64,
-        "icon_128x128.png": 128, "icon_128x128@2x.png": 256,
-        "icon_256x256.png": 256, "icon_256x256@2x.png": 512,
-        "icon_512x512.png": 512, "icon_512x512@2x.png": 1024,
-    }
-    for name, size in mapping.items():
-        output = os.path.join(iconset, name)
-        if size in (512, 1024):
-            shutil.copyfile(os.path.join(HERE, f"app_icon_{size}.png"), output)
-        else:
-            subprocess.run(["sips", "-Z", str(size), source, "--out", output],
-                           stdout=subprocess.DEVNULL, check=True)
-    icns = os.path.join(HERE, "app_icon.icns")
-    subprocess.run(["iconutil", "-c", "icns", iconset, "-o", icns], check=True)
-    print("✅", icns)
-    print("✅", os.path.join(HERE, "app_icon_512.png"))
+
+def check_kit():
+    hashes = {}
+    for row in (KIT / 'SHA256SUMS.txt').read_text(encoding='utf-8-sig').splitlines():
+        digest, name = row.split('  ', 1)
+        hashes[name] = digest
+    if hashes.get('DingZhen-B2.svg') != MASTER_SHA256:
+        raise ValueError('B2 静态母版版本不符')
+    for name in ('DingZhen-B2.svg', 'parameters.json', *EXPORTS.values()):
+        if hashlib.sha256((KIT / name).read_bytes()).hexdigest() != hashes[name]:
+            raise ValueError(f'B2 资源校验失败 {name}')
+
+
+def make_icon():
+    check_kit()
+    for name, source in EXPORTS.items():
+        shutil.copyfile(KIT / source, ROOT / name)
+    # 直接拆出定稿 ICNS 各档，保持与应用打包文件一致。
+    with tempfile.TemporaryDirectory() as temp:
+        iconset = Path(temp) / 'B2.iconset'
+        subprocess.run(['iconutil', '-c', 'iconset', KIT / 'DingZhen.icns', '-o', iconset],
+                       check=True)
+        target = ROOT / 'app_icon.iconset'
+        target.mkdir(exist_ok=True)
+        for img in iconset.glob('*.png'):
+            shutil.copyfile(img, target / img.name)
 
 
 def build_background():
+    check_kit()
+    for name, source in EXPORTS.items():
+        if (ROOT / name).read_bytes() != (KIT / source).read_bytes():
+            raise ValueError(f'图标与定稿不一致 {name}，请先重新生成图标')
     # 保留每个分辨率各自的 DPI，两层的逻辑尺寸必须相同。
     sys.path.insert(0, os.path.dirname(HERE))
     from main import APP_NAME, APP_DISPLAY_VERSION
     out = os.path.join(HERE, ".bg.tiff")
     with tempfile.TemporaryDirectory() as temp:
-        subprocess.run(["swift", os.path.join(HERE, "render_background.swift"), temp, APP_NAME, APP_DISPLAY_VERSION], check=True)
+        subprocess.run(["swift", os.path.join(HERE, "render_background.swift"), temp, APP_NAME, APP_DISPLAY_VERSION, str(ROOT / "app_icon_512.png")], check=True)
         layers = [os.path.join(temp, f"bg-{i}.tiff") for i in (1, 2)]
         subprocess.run(["tiffutil", "-catnosizecheck", *layers, "-out", out], check=True)
     with Image.open(out) as bg:
@@ -68,10 +71,13 @@ def build_background():
             bg.seek(i - 1)
             if bg.size != (700*i, 476*i) or bg.info["dpi"] != (72*i, 72*i):
                 raise ValueError(f"第 {i} 层分辨率不匹配")
+    subprocess.run(['sips', '-s', 'format', 'png', out, '--out', ROOT / '.bg.png'],
+                   check=True, stdout=subprocess.DEVNULL)
     print("✅", out)
 
 
 if __name__ == "__main__":
     if "--background-only" not in sys.argv:
         make_icon()
-    build_background()
+    if "--icons-only" not in sys.argv:
+        build_background()

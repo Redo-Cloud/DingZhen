@@ -21,8 +21,14 @@ name = app['APP_NAME']
 version = app['APP_VERSION']
 quad = tuple(map(int, version.split('.'))) + (0,)
 assert len(quad) == 4
-with Image.open('assets/app_icon_source.png') as im:
-    im.convert('RGBA').save('assets/app.ico', sizes=[(s, s) for s in (16, 20, 24, 32, 40, 48, 64, 128, 256)])
+# Keep the approved multi-resolution artwork, including its small-size variants.
+source = root / 'assets' / 'app_icon_source.ico'
+with Image.open(source) as im:
+    if im.format != 'ICO' or not all((s, s) in im.ico.sizes() for s in (16, 20, 24, 32, 40, 48, 64, 96, 128, 256)):
+        raise SystemExit('Incomplete Windows icon. Check assets/app_icon_source.ico.')
+    for size in im.ico.sizes():
+        im.ico.getimage(size).load()
+(root / 'assets' / 'app.ico').write_bytes(source.read_bytes())
 strings = {
     'FileDescription': name, 'ProductName': name,
     'FileVersion': version, 'ProductVersion': version,

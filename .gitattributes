@@ -5,4 +5,8 @@
 *.pdf binary
 *.png binary
 *.icns binary
+*.ico binary
 *.webp binary
+# Preserve the exact bytes checked by the B2 asset manifest.
+macOS/dmg_design/B2/*.svg binary
+macOS/dmg_design/B2/*.json -text

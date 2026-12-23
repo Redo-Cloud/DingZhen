@@ -1,6 +1,6 @@
 DingZhen | Third-party license texts and copyright notices
 
-Source: packaged notices in the 1.0.6 candidate, plus labeled supplemental records.
+Source: packaged notices in the DingZhen V1.0.7 distributions, plus labeled supplemental records.
 See THIRD_PARTY_NOTICES.md for scope. Identical notices are grouped. Line endings normalized to LF.
 
 ========================================================================

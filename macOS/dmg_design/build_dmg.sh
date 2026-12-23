@@ -16,6 +16,8 @@ GUIDE="欢迎使用盯帧.pdf"
 MNT="/Volumes/$VOL"
 if [[ -e "$MNT" ]]; then echo "请先推出 ${MNT} 再打包，避免改到同名卷。" >&2; exit 1; fi
 codesign --verify --deep --strict "$APP"
+cmp "$HERE/B2/DingZhen.icns" "$APP/Contents/Resources/app_icon.icns"
+cmp "$HERE/B2/DingZhen-B2-512.png" "$APP/Contents/Resources/dmg_design/app_icon_512.png"
 [[ "$(plutil -extract CFBundleShortVersionString raw "$APP/Contents/Info.plist")" == "$VERSION" ]] || { echo "应用版本与源码不一致" >&2; exit 1; }
 [[ "$(plutil -extract CFBundleName raw "$APP/Contents/Info.plist")" == "$VOL" ]] || { echo "应用名称与源码不一致" >&2; exit 1; }
 "$PYTHON" -B "$HERE/generate_assets.py" --background-only
@@ -39,7 +41,7 @@ unmount_image(){
 mkdir -p "$TMP/stage/.assets"
 ditto "$APP" "$TMP/stage/$VOL.app"
 cp -X "$HERE/$GUIDE" "$TMP/stage/$GUIDE"
-swift "$HERE/guide_icon.swift" "$TMP/stage/$GUIDE"
+swift "$HERE/guide_icon.swift" "$TMP/stage/$GUIDE" "$HERE/app_icon_512.png"
 ln -s /Applications "$TMP/stage/Applications"
 cp "$HERE/.bg.tiff" "$TMP/stage/.assets/bg.tiff"
 cp "$HERE/app_icon.icns" "$TMP/stage/.VolumeIcon.icns"

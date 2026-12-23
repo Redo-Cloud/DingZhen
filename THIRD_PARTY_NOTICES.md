@@ -3,11 +3,11 @@
 盯帧在本机使用第三方工具读取媒体、生成预览并排版 PDF。各组件的版权归原权利人，适用各自的许可。盯帧自有代码适用的 [GPL-3.0-only](LICENSE) 不改变这些许可。本仓库包含盯帧的程序源码和构建说明。各平台预编译的 FFmpeg 和 ffprobe 需另行准备。
 
 - [许可及版权原文汇编](THIRD_PARTY_LICENSES.txt) 包含 42 份去重文本。下表数字对应汇编编号，多个来源共享一份文本时逐项列出。汇编统一使用 LF 换行。
-- [构建记录](THIRD_PARTY_BUILDS.txt) 列出六个候选或留档安装包的 SHA-256、三套 FFmpeg 和 ffprobe 配置、上游源码摘要，以及候选包中可识别的原生库与字体文件。文件存在不代表每次运行都会加载。
+- [构建记录](THIRD_PARTY_BUILDS.txt) 列出 V1.0.7 三个安装包、六个媒体工具的 SHA-256，以及各平台的构建配置、FFmpeg 上游源码摘要、原生库和字体文件。文件存在不代表每次运行都会加载。
 
 ## 核对范围
 
-逐一读取 V1.0.5 和 V1.0.6 内测候选的两份 macOS DMG 及一份 Windows ZIP。同一平台的 ffmpeg 与 ffprobe 在两版中的 SHA-256 分别一致。下表的 Python 环境版本取自 V1.0.6 候选包内的 `third_party/environment.txt`，仅代表该次构建。V1.0.5 没有同样的集中式声明目录。
+版本信息取自[官网提供的三个发行包](https://www.tingyunlai.top/)内的 `third_party/environment.txt`。Mac 工具信息已与程序的 `-version` 输出比对，Windows 工具的版本与配置已对照 ZIP 内的可执行文件和随包记录核实。
 
 | 组件及用途 | Mac M 系列 | Mac Intel 测试版 | Windows x64 | 许可及原文编号 |
 | --- | --- | --- | --- | --- |
@@ -41,12 +41,10 @@ M 系列随包声明还包括 dav1d、[LAME](https://lame.sourceforge.io/)、lib
 
 两个 Mac 构建的 ReportLab 字体目录中含 Bitstream Vera、Dark Garden 及相应声明，见 32–34。Dark Garden 包含文档嵌入例外，具体适用条件见 33。字体、图片、商标与软件代码的权利分别处理。
 
-## 公开分发前的核对状态
+## 第三方源码范围
 
-以上三个官方上游压缩包均已用 [FFmpeg 发布密钥](https://ffmpeg.org/download.html) 验证签名。签名核验只证明上游文件的来源。**目前尚未确认能为三套实际二进制提供完整对应源码。** 本页没有发布二进制或作出书面源码提供承诺。
+本仓库提供盯帧程序源码。上表的 FFmpeg 链接指向上游发行源码。Apple 芯片构建使用的 [Homebrew 配方与许可](macOS/third_party/brew/) 随源码提供。Intel 和 Windows 的供应商构建包含额外依赖，三个平台的供应商补丁、静态库源码及完整构建脚本尚未全部核齐。上游源码和构建记录本身不能代替完整对应源码。
 
-- 逐个平台核对供应商补丁、外部库版本和构建脚本，尤其是 Intel 与 Windows 的静态构建。按 [GPL 第 6 条](https://www.gnu.org/licenses/gpl-3.0.html#section6) 为需要提供对应源码的组件安排可实际获取的交付方式。
-- 继续核对各平台运行库、静态依赖、Tk 组件及 ReportLab 其他字体的许可与再分发范围。对没有必要且无法确认分发条件的资源，在打包时排除并重新测试。
-- 最终包如有重建，应重新生成清单并复核安装包、随包许可与源码入口。此清单仅对应构建记录中标明的文件。
+如需分发含这些组件的二进制文件，请按实际使用的组件核对许可和对应源码的提供方式，参见 [GNU GPL 第 6 条](https://www.gnu.org/licenses/gpl-3.0.html#section6)和 [FFmpeg 许可说明](https://ffmpeg.org/legal.html)。
 
 组件许可及源码问题可联系 [cloudrise@foxmail.com](mailto:cloudrise@foxmail.com)。

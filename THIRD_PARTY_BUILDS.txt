@@ -1,18 +1,17 @@
-DingZhen | Third-party build records | SHA-256
-
-The two package generations are compared per architecture. Build flags come from the 1.0.6 candidate.
-An upstream archive alone is not the complete corresponding source of a vendor binary.
-Library file names indicate presence, not use. Additional statically linked libraries may be present.
+DingZhen V1.0.7 | Package and third-party build records | SHA-256
+Official software and demo downloads: https://www.tingyunlai.top/
+Package and tool digests were calculated from the three distribution files.
+FFmpeg upstream digests refer to unmodified releases, not full vendor build sources.
+Native libraries and fonts are listed by bundle-relative path, excluding symbolic links.
+See THIRD_PARTY_NOTICES.md and THIRD_PARTY_LICENSES.txt for license information.
 
 ======================================================================
 macOS arm64
 ======================================================================
 
-Packages checked
-8a7735e8fc3bffb69e52ad54b868667f8a5d5d6fbb324cd7e8feeabca8d5b26e  DingZhen-1.0.5-macOS-arm64.dmg
-27bf0fabdbf1537bc695affd3efd94401e7397d3ca375496677e0af3b762fd0e  DingZhen-1.0.6-macOS-arm64.dmg
+d5ab0584ff25275a278e174b2ac2056c3003dbe4b76417c3e4690c72803e6e7b  DingZhen-1.0.7-macOS-arm64.dmg
 
-Recorded build environment (1.0.6)
+Recorded build environment
 Python 3.11.15
 pillow 12.3.0
 reportlab 5.0.0
@@ -26,20 +25,19 @@ fonttools 4.63.0
 FFmpeg / ffprobe
 https://formulae.brew.sh/formula/ffmpeg
 https://ffmpeg.org/releases/ffmpeg-8.1.2.tar.xz
-464beb5e7bf0c311e68b45ae2f04e9cc2af88851abb4082231742a74d97b524c  ffmpeg-8.1.2.tar.xz
-Upstream release key FCF986EA15E6E293A5644F10B4322F04D67658D8
+464beb5e7bf0c311e68b45ae2f04e9cc2af88851abb4082231742a74d97b524c  ffmpeg-8.1.2.tar.
 
-4a1dbcc5faa0aa5a24c6bac0bd9c4dd9a3a597001d99fc567c8e0b7863915311  ffmpeg (both versions)
+4a1dbcc5faa0aa5a24c6bac0bd9c4dd9a3a597001d99fc567c8e0b7863915311  Contents/MacOS/bin/ffmpeg
 ffmpeg version 8.1.2 Copyright (c) 2000-2026 the FFmpeg developers
 built with Apple clang version 21.0.0 (clang-2100.0.123.102)
 configuration: --prefix=/opt/homebrew/Cellar/ffmpeg/8.1.2_1 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gpl --enable-libsvtav1 --enable-libopus --enable-libx264 --enable-libmp3lame --enable-libdav1d --enable-libvmaf --enable-libvpx --enable-libx265 --enable-openssl --enable-videotoolbox --enable-audiotoolbox --enable-neon
 
-3b77e9a6b849dfc7f8d621f7c96df9c3656150d6e57ec1e243f85e40040505ea  ffprobe (both versions)
+3b77e9a6b849dfc7f8d621f7c96df9c3656150d6e57ec1e243f85e40040505ea  Contents/MacOS/bin/ffprobe
 ffprobe version 8.1.2 Copyright (c) 2007-2026 the FFmpeg developers
 built with Apple clang version 21.0.0 (clang-2100.0.123.102)
 configuration: --prefix=/opt/homebrew/Cellar/ffmpeg/8.1.2_1 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gpl --enable-libsvtav1 --enable-libopus --enable-libx264 --enable-libmp3lame --enable-libdav1d --enable-libvmaf --enable-libvpx --enable-libx265 --enable-openssl --enable-videotoolbox --enable-audiotoolbox --enable-neon
 
-Native libraries and font files in 1.0.6 (SHA-256, path relative to bundle)
+Native libraries and font files (SHA-256, path relative to bundle)
 ab5fdc161b2302eb62d8e5f980721eb4ee919f366ac0bf446dd3e070ea65316d  Contents/Frameworks/PIL/__dot__dylibs/libXau.6.dylib
 0b7aacdff68c1b2a25609ce2f9ca87d6ec3527c55dc44b98b12a9e054bae0dbd  Contents/Frameworks/PIL/__dot__dylibs/libavif.16.4.2.dylib
 d9bff700c2b05dd6acf2bc649463a40fd293ae4f2983ab4575a3a48ac6311991  Contents/Frameworks/PIL/__dot__dylibs/libbrotlicommon.1.2.0.dylib
@@ -65,7 +63,6 @@ a961a2076f7c09495b4cf5c87f80ba87d4ff230f096d6381ac387fb23da7523e  Contents/Frame
 903bdfb38f16a896de61638d62ab7b57b8fce1aa767ec9fc826ed2977889922f  Contents/Frameworks/PIL/_imagingmath.cpython-311-darwin.so
 66525bc8ef23ca09a42bf14a7f592e2f39b05137da6e613c48d120ce7ea301cd  Contents/Frameworks/PIL/_imagingtk.cpython-311-darwin.so
 72aaeb8a08df5010544d78e96e1c4c94a832bf997048491f61bebd91a93544b5  Contents/Frameworks/PIL/_webp.cpython-311-darwin.so
-ce33ff524aa00cefacb447f864084fbff5aa282eae8ee34358734a77c6e6266b  Contents/Frameworks/Python.framework/Versions/3.11/Python
 87dfb30de04ef7285e89670d73eda1a78b72ae9ff0ce311a0244ad5be278b55d  Contents/Frameworks/_tkinter.cpython-311-darwin.so
 f9b7a973d9df3d50a6a925a1a4c290cb6aec1bd4f598182af10ce439abf7db36  Contents/Frameworks/ada92cb5d92a588d1b93__mypyc.cpython-311-darwin.so
 4900c6054c3a67c7d12844ddd4b7666bfc22c7c1a19632fd52ca7c367302b242  Contents/Frameworks/charset_normalizer/cd.cpython-311-darwin.so
@@ -129,9 +126,7 @@ e3fb6f53e692b2ee2f28fdbf4285bb20b6a1904715ee54054559f45696426edb  Contents/Frame
 d6872531d47341421fac11d08f6e8408919f400bcd3662055b11485000a11aa3  Contents/Frameworks/python3__dot__11/lib-dynload/termios.cpython-311-darwin.so
 d88f50da9ff32d34bf0abd49d8a851ee9b364dfea29cb3dde4ebb9019e49cb0b  Contents/Frameworks/python3__dot__11/lib-dynload/unicodedata.cpython-311-darwin.so
 6b09664cfe6dc3df6a2ce4d3a774fb05cc76a61fa82483376f69558f6a68ba16  Contents/Frameworks/python3__dot__11/lib-dynload/zlib.cpython-311-darwin.so
-9b32c93a7a6699fc79cfd33090644064651d0e63e0a3eedc5fa688d3b3786c32  Contents/Frameworks/tkinterdnd2/tkdnd/osx-arm64-tcl9/libtcl9tkdnd2.10.1.dylib
 fa70e85a8ece849ae98bbc4fcdd90b4e38b3f7dc5ccf87f7765103126ed1525f  Contents/Frameworks/tkinterdnd2/tkdnd/osx-arm64/libtkdnd2.10.1.dylib
-61c8e78df1dac0099f58f5e1f2945f1ae5d606c950f431b6b6f3ca4bc00ab8e0  Contents/Frameworks/tkinterdnd2/tkdnd/osx-x64/libtkdnd2.9.4.dylib
 497c83dbeb6d951d38f9889e7b11272e8f8e489503aba8c8e6be78047249e8fc  Contents/MacOS/lib/libSvtAv1Enc.4.2.0.dylib
 7e0065f23053a027bf89fa9a4d58ec9b3a0a43f8b18b05058260613844bb96cb  Contents/MacOS/lib/libavcodec.62.28.102.dylib
 f484f6de5965f0bd378ed3b8a9fd981b5e6724d57f70dd89a14f97b336240f7e  Contents/MacOS/lib/libavdevice.62.3.102.dylib
@@ -174,25 +169,14 @@ b0480c6f9cee6bb87c1ae159a89a8a9d1ffa46e0ab70461fdf2fc291e2c94b4a  Contents/Resou
 d9710cadd1fd895563601dbfd339291eeff72199eb5e93f654dcc7235269790b  Contents/Resources/reportlab/fonts/zd______.pfb
 ba8f3996fad32c042bf1f474a08b7452f252060882dc4de5a97ec389209e2301  Contents/Resources/reportlab/fonts/zx______.pfb
 1182fcc2fb887713fb954a804f83fae3417c27b6929ecb07c5034dac24586e8b  Contents/Resources/reportlab/fonts/zy______.pfb
-607d8879049ff60671844d9077d1a87b00ffb50cec88aa3556b6e0deb1b3943e  Contents/Resources/tkinterdnd2/tkdnd/linux-arm64-tcl9/libtcl9tkdnd2.10.1.so
-1e8d65c431fb24f0808bb1f32f2a50c0751168511960dadcd6283a9b8fbb1f8d  Contents/Resources/tkinterdnd2/tkdnd/linux-arm64/libtkdnd2.10.1.so
-e5c345820a5dd075c8a13a9f6fd0d5d4a97da82aee1913d8c825ed765d388abc  Contents/Resources/tkinterdnd2/tkdnd/linux-x64-tcl9/libtcl9tkdnd2.10.1.so
-e75606e077235e74d5aaf85dabf2bfa3a5f6fd48d31afe8f21a93dc36e2d2bbd  Contents/Resources/tkinterdnd2/tkdnd/linux-x64/libtkdnd2.10.1.so
-c721448703380162aecca3249719224f0ba5a04a32b192bd1a7a4e7a1aff6c2d  Contents/Resources/tkinterdnd2/tkdnd/win-arm64/libtkdnd2.10.1.dll
-a999f48c89e04845f10e861a5c06d846b7d6f3d86f4090f7c4503c35e50f0ee6  Contents/Resources/tkinterdnd2/tkdnd/win-x64-tcl9/libtkdnd2.10.1.dll
-d8e28ead60b627f5a0b65c677a9e76dc6a4777333ba1f0fb3543de4d65716bf9  Contents/Resources/tkinterdnd2/tkdnd/win-x64/libtkdnd2.10.1.dll
-de1b1ec189ac326e1f3a6d36405d7599de75a44b76d791036169896b86f04986  Contents/Resources/tkinterdnd2/tkdnd/win-x86-tcl9/libtkdnd2.10.1.dll
-c71a2c14942322241cd15c9cba21af82c647f1e92deba442aa254cf47691d87f  Contents/Resources/tkinterdnd2/tkdnd/win-x86/libtkdnd2.10.1.dll
 
 ======================================================================
 macOS Intel beta
 ======================================================================
 
-Packages checked
-ffb434f22571be76ee09631c7379387706bb0fd8499a4191360de469a50fd8de  DingZhen-1.0.5-macOS-Intel-beta.dmg
-122edcdf64096dfc290e234061b4c3cd4bd1b2dca7807aba47db3adb5d6b2a5b  DingZhen-1.0.6-macOS-Intel-beta.dmg
+0bda863f1be8e35d89a9e4dfb81ba322e9021890bc39810c9264d2de546a7e67  DingZhen-1.0.7-macOS-Intel-beta.dmg
 
-Recorded build environment (1.0.6)
+Recorded build environment
 Python 3.11.11
 pillow 12.3.0
 reportlab 5.0.0
@@ -204,20 +188,19 @@ charset-normalizer 3.5.3
 FFmpeg / ffprobe
 https://evermeet.cx/ffmpeg/
 https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz
-1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433  ffmpeg-9.1.tar.xz
-Upstream release key FCF986EA15E6E293A5644F10B4322F04D67658D8
+1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433  ffmpeg-9.1.tar.
 
-248ca241fb65402a152995d7a25269e9013c631394788cee0cfa829475367271  ffmpeg (both versions)
+248ca241fb65402a152995d7a25269e9013c631394788cee0cfa829475367271  Contents/MacOS/bin/ffmpeg
 ffmpeg version 9.1-tessus  https://evermeet.cx/ffmpeg/  Copyright (c) 2000-2026 the FFmpeg developers
 built with Apple clang version 17.0.0 (clang-1700.6.4.2)
 configuration: --cc=/usr/bin/clang --prefix=/opt/ffmpeg --extra-version=tessus --enable-avisynth --enable-fontconfig --enable-gpl --enable-libaom --enable-libass --enable-libbluray --enable-libdav1d --enable-libfreetype --enable-libgsm --enable-libharfbuzz --enable-libmodplug --enable-libmp3lame --enable-libmysofa --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenh264 --enable-libopenjpeg --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvmaf --enable-libvo-amrwbenc --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxavs --enable-libxml2 --enable-libxvid --enable-libzimg --enable-libzmq --enable-libzvbi --enable-version3 --pkg-config-flags=--static --disable-ffplay
 
-b44511fd7027446f4328277889af7b609a952cdef5530d2a948d69ffbc73d1f9  ffprobe (both versions)
+b44511fd7027446f4328277889af7b609a952cdef5530d2a948d69ffbc73d1f9  Contents/MacOS/bin/ffprobe
 ffprobe version 9.1-tessus  https://evermeet.cx/ffmpeg/  Copyright (c) 2007-2026 the FFmpeg developers
 built with Apple clang version 17.0.0 (clang-1700.6.4.2)
 configuration: --cc=/usr/bin/clang --prefix=/opt/ffmpeg --extra-version=tessus --enable-avisynth --enable-fontconfig --enable-gpl --enable-libaom --enable-libass --enable-libbluray --enable-libdav1d --enable-libfreetype --enable-libgsm --enable-libharfbuzz --enable-libmodplug --enable-libmp3lame --enable-libmysofa --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenh264 --enable-libopenjpeg --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvmaf --enable-libvo-amrwbenc --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxavs --enable-libxml2 --enable-libxvid --enable-libzimg --enable-libzmq --enable-libzvbi --enable-version3 --pkg-config-flags=--static --disable-ffplay
 
-Native libraries and font files in 1.0.6 (SHA-256, path relative to bundle)
+Native libraries and font files (SHA-256, path relative to bundle)
 4bb0b3dd58befc9b14dcaac25e7f39b08af554ec611dde25f940ea76ed31c7b8  Contents/Frameworks/PIL/__dot__dylibs/libXau.6.dylib
 b16cf094ebd67d6abf4b25cd962d54e58d9a9d4e65c8100f6d9b6d51affe44c2  Contents/Frameworks/PIL/__dot__dylibs/libavif.16.4.2.dylib
 2a6ed5f18d42f2117fc012f0875890daca021f1e86b0fd5f98ebd5234a1114bd  Contents/Frameworks/PIL/__dot__dylibs/libbrotlicommon.1.2.0.dylib
@@ -277,11 +260,9 @@ ba8f3996fad32c042bf1f474a08b7452f252060882dc4de5a97ec389209e2301  Contents/Resou
 Windows x64
 ======================================================================
 
-Packages checked
-a9f1a8c6daf6982282fd35e6d2a71faef485ca0c4302855376b1d47467a657cb  DingZhen-1.0.5-Windows-x64.zip
-86309e858c2f6b8cb96b73758e7eceb27bddd15d5ccb148083efc585ba5a8894  DingZhen-1.0.6-Windows-x64.zip
+a5a97169f5c6d22dbedfa01edcb49d3e12323ed3b8ee3c4b46b74eeea98583ea  DingZhen-1.0.7-Windows-x64.zip
 
-Recorded build environment (1.0.6)
+Recorded build environment
 Python 3.12.10
 pillow 13.0.0
 reportlab 5.1.3
@@ -293,20 +274,19 @@ charset-normalizer 3.5.3
 FFmpeg / ffprobe
 https://www.gyan.dev/ffmpeg/builds/
 https://ffmpeg.org/releases/ffmpeg-8.1.1.tar.xz
-b6863adde98898f42602017462871b5f6333e65aec803fdd7a6308639c52edf3  ffmpeg-8.1.1.tar.xz
-Upstream release key FCF986EA15E6E293A5644F10B4322F04D67658D8
+b6863adde98898f42602017462871b5f6333e65aec803fdd7a6308639c52edf3  ffmpeg-8.1.1.tar.
 
-228d7a8556258de907fdb55f36850078ebc7680b84ec30d84ea02e99bec1d1eb  ffmpeg.exe (both versions)
+228d7a8556258de907fdb55f36850078ebc7680b84ec30d84ea02e99bec1d1eb  _internal/bin/ffmpeg.exe
 ffmpeg version 8.1.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers
 built with gcc 15.2.0 (Rev13, Built by MSYS2 project)
 configuration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-cairo --enable-fontconfig --enable-iconv --enable-gnutls --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-zlib --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-sdl2 --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxvid --enable-libaom --enable-libopenjpeg --enable-libvpx --enable-mediafoundation --enable-libass --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-dxva2 --enable-d3d11va --enable-d3d12va --enable-ffnvcodec --enable-libvpl --enable-nvdec --enable-nvenc --enable-vaapi --enable-openal --enable-libgme --enable-libopenmpt --enable-libopencore-amrwb --enable-libmp3lame --enable-libtheora --enable-libvo-amrwbenc --enable-libgsm --enable-libopencore-amrnb --enable-libopus --enable-libspeex --enable-libvorbis --enable-librubberband
 
-0fde260f5abd35c9cafd96f594cc76365a780c1b73a90e35b6a3409ea1db1bf0  ffprobe.exe (both versions)
+0fde260f5abd35c9cafd96f594cc76365a780c1b73a90e35b6a3409ea1db1bf0  _internal/bin/ffprobe.exe
 ffprobe version 8.1.1-essentials_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers
 built with gcc 15.2.0 (Rev13, Built by MSYS2 project)
 configuration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-cairo --enable-fontconfig --enable-iconv --enable-gnutls --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-zlib --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-sdl2 --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxvid --enable-libaom --enable-libopenjpeg --enable-libvpx --enable-mediafoundation --enable-libass --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-dxva2 --enable-d3d11va --enable-d3d12va --enable-ffnvcodec --enable-libvpl --enable-nvdec --enable-nvenc --enable-vaapi --enable-openal --enable-libgme --enable-libopenmpt --enable-libopencore-amrwb --enable-libmp3lame --enable-libtheora --enable-libvo-amrwbenc --enable-libgsm --enable-libopencore-amrnb --enable-libopus --enable-libspeex --enable-libvorbis --enable-librubberband
 
-Native libraries and font files in 1.0.6 (SHA-256, path relative to bundle)
+Native libraries and font files (SHA-256, path relative to bundle)
 3c31d65c8b3b4c91ac2838d5c843a6b2479d775b6904fe654d60b56d41772411  _internal/PIL/_avif.cp312-win_amd64.pyd
 7140f56d38dd6cd51512f8122386bcb914c5df2a82eb5f719c973527d9213cee  _internal/PIL/_imaging.cp312-win_amd64.pyd
 2640857cace64d69735bdcaa3987e9ad70f85168abc1a8662079c77ac44b5301  _internal/PIL/_imagingcms.cp312-win_amd64.pyd
@@ -328,35 +308,35 @@ e3deecc1f59a3b811c608861decd84de1e8df8bafd5e2b39188861318c5a38cf  _internal/_lzm
 0bc527d2dbc50009f43b2ed5d5982c4f63f4b647647ffa9eda612dcda80f6040  _internal/_ssl.pyd
 ed2f7b2c9984032cfb046923b45bb745f6e819730c086e559777665b45e8390e  _internal/_tkinter.pyd
 a980f1e7a29842bd946863fc2693fbeb555a9dc0f9e1630dfed9a2fcdef3ece2  _internal/_wmi.pyd
-88ace577a9c51061cb7d1a36babbbefa48212fadc838ffde98fdfff60de18386  _internal/api-ms-win-core-console-l1-1-0.dll
-1bd81dfd19204b44662510d9054852fb77c9f25c1088d647881c9b976cc16818  _internal/api-ms-win-core-datetime-l1-1-0.dll
-591358eb4d1531e9563ee0813e4301c552ce364c912ce684d16576eabf195dc3  _internal/api-ms-win-core-debug-l1-1-0.dll
-d56ce7b1cd76108ad6c137326ec694a14c99d48c3d7b0ace8c3ff4d9bcee3ce8  _internal/api-ms-win-core-errorhandling-l1-1-0.dll
-91d249d7bc0e38ef6bcb17158b1fdc6dd8888dc086615c9b8b750b87e52a5fb3  _internal/api-ms-win-core-fibers-l1-1-0.dll
-fc9d86cec621383eab636ebc87ddd3f5c19a3cb2a33d97be112c051d0b275429  _internal/api-ms-win-core-fibers-l1-1-1.dll
-1ca895aba4e7435563a6b43e85eba67a0f8c74aa6a6a94d0fc48fa35535e2585  _internal/api-ms-win-core-file-l1-1-0.dll
-4cadbc0c39da7c6722206fdcebd670abe5b8d261e7b041dd94f9397a89d1990d  _internal/api-ms-win-core-file-l1-2-0.dll
-93c624b366ba16c643fc8933070a26f03b073ad0cf7f80173266d67536c61989  _internal/api-ms-win-core-file-l2-1-0.dll
-39095f59c41d76ec81bb2723d646fde4c148e7cc3402f4980d2ade95cb9c84f9  _internal/api-ms-win-core-handle-l1-1-0.dll
-8f105771b236dbcb859de271f0a6822ce1cb79c36988dd42c9e3f6f55c5f7eb9  _internal/api-ms-win-core-heap-l1-1-0.dll
-53b25e753ca785bf8b695d89dde5818a318890211dc992a89146f16658f0b606  _internal/api-ms-win-core-interlocked-l1-1-0.dll
-a9b13a1cd1b8c19b0c6b4afcd5bb0dd29c0e2288231ac9e6db8510094ce68ba6  _internal/api-ms-win-core-kernel32-legacy-l1-1-1.dll
-7f39ba298b41e4963047341288cab36b6a241835ee11ba4ad70f44dacd40906c  _internal/api-ms-win-core-libraryloader-l1-1-0.dll
-6ee44dd0d8510dc024c9f7c79b1b9fa88c987b26b6beb6653ddd11751c34e5dc  _internal/api-ms-win-core-localization-l1-2-0.dll
-0512a35316ec9180437f86696a84c5c06a7e4e82e050055a656e5bf9fca206f9  _internal/api-ms-win-core-memory-l1-1-0.dll
-c05f1fffe3b5a2738ea54ce9485cca026fb9635f982626fba1e1dcc531897273  _internal/api-ms-win-core-namedpipe-l1-1-0.dll
-c4eca98c3c67b6395d5b005b00ac1eb0318b86b23aa71035a44c2b1602befba9  _internal/api-ms-win-core-processenvironment-l1-1-0.dll
-5ccb89e93d67bc3288d4e84649c5346e66e15e3d7cd65d989daf3f4cb584be9a  _internal/api-ms-win-core-processthreads-l1-1-0.dll
-4ad565a8ba3ef0ea8ab87221ad11f83ee0bc844ce236607958406663b407333e  _internal/api-ms-win-core-processthreads-l1-1-1.dll
-7809160932f44e59b021699f5bc68799eb7293ee1fa926d6fcca3c3445302e61  _internal/api-ms-win-core-profile-l1-1-0.dll
-9dc1e91e71c7c054854bd1487cb4e6946d82c9f463430f1c4e8d1471005172b1  _internal/api-ms-win-core-rtlsupport-l1-1-0.dll
-60fc31d2a0c634412f529dba76af3b9bf991352877c6dae528186d3935704cfd  _internal/api-ms-win-core-string-l1-1-0.dll
-3a72b4f29f39a265d32ad12f0ce15dbf60129c840e10d84d427829ede45e78ad  _internal/api-ms-win-core-synch-l1-1-0.dll
-efc1e4460984a73cf47a3def033af1c8f3b1dbc1a56cd27781d3aacf3e3330cb  _internal/api-ms-win-core-synch-l1-2-0.dll
-b203d862ddef1dd62bf623fc866c7f7a9c317c1c2ae30d1f52cb41f955b5698e  _internal/api-ms-win-core-sysinfo-l1-1-0.dll
-2703635d835396afd0f138d7c73751afe7e33a24f4225d08c1690b0a371932c0  _internal/api-ms-win-core-sysinfo-l1-2-0.dll
-33f4fddc181066fce06b2227bded813f95e94ed1f3d785e982c6b6b56c510c57  _internal/api-ms-win-core-timezone-l1-1-0.dll
-6eda016742a6171205a387a14b3c0b331841567740376f56768f8c151724207d  _internal/api-ms-win-core-util-l1-1-0.dll
+015bd08815c7b934a8952c3a7578e9ce59f21136e8a880d42bbd414bec2c6058  _internal/api-ms-win-core-console-l1-1-0.dll
+5534812cdbdae94ba45cb216e5eb9af686b853948df54365103555abbbaf9d9a  _internal/api-ms-win-core-datetime-l1-1-0.dll
+837d2b1b2cd03e03fc6ccb050698b6b5763af17c201304872342a5eae9e0a2d2  _internal/api-ms-win-core-debug-l1-1-0.dll
+de43b165f568c276c00e95acd454e3092f352a18e95874595f4f4658c06d2ec7  _internal/api-ms-win-core-errorhandling-l1-1-0.dll
+3cebc45bf479ad74cfabf2c6bfd4994d7ad639ed1221025981d19cedf9ce0416  _internal/api-ms-win-core-fibers-l1-1-0.dll
+5ef70308bcca628ce6b0e2856b15b1c7ae340c3f9bbbc4c1071d8c191a34a5c3  _internal/api-ms-win-core-fibers-l1-1-1.dll
+250ac829f2617bcac1c6e5b8c4f630462e20765863ba573526a3e11bbfb94a9a  _internal/api-ms-win-core-file-l1-1-0.dll
+ae14079a114733f60ce87b92cba42acd8083c2cd67594e53bc37dc0b97a4b465  _internal/api-ms-win-core-file-l1-2-0.dll
+914bf26a298713119477ea0a8e7bd43171b91344ebe24fb47ad77c49686e3d87  _internal/api-ms-win-core-file-l2-1-0.dll
+ab5489955e371b15f77906c08ec3c7affe2c7a46a08c514ca628768b4478974b  _internal/api-ms-win-core-handle-l1-1-0.dll
+c70f9644d8377fa39c5b71f2e9734c1400d7598904fdeb772e8502099982dcb7  _internal/api-ms-win-core-heap-l1-1-0.dll
+f8129710188e407bb0e6f46d30aeba277d67b947ece5fe09e883fde2323f3ae6  _internal/api-ms-win-core-interlocked-l1-1-0.dll
+5200b16cb2ddc61cfc07373a9a84aa85a3ab50806ca96c879c883275832944c1  _internal/api-ms-win-core-kernel32-legacy-l1-1-1.dll
+48786fb88b001dcd1f63acea903d3ca9cc0b3060d5a325e3f2f3cbc3bfd53166  _internal/api-ms-win-core-libraryloader-l1-1-0.dll
+9ec3898f7eba91faa28b51616c211a2689e3a13aeef8de6e13cb674e49d689eb  _internal/api-ms-win-core-localization-l1-2-0.dll
+3a6cbc524c99e1cd80d5368f5601402a37ad602528b1ab628093573ef638eb3b  _internal/api-ms-win-core-memory-l1-1-0.dll
+97145ef89c44949fcf0f04ac834a8bc7d687ef49ee73ae9fc32f3c11136b7201  _internal/api-ms-win-core-namedpipe-l1-1-0.dll
+8bc7c10b1851aea644e9c9f381cdb935e091fee6b0be3d3aedc6fffaac96adb7  _internal/api-ms-win-core-processenvironment-l1-1-0.dll
+d8030b777617c71f0f94564607699dbf7561487d779db9756aed378c5675213f  _internal/api-ms-win-core-processthreads-l1-1-0.dll
+f5e676713340f73a03a3d41a6ec9883b431da7d16c7f07bd0a920fb80e6c0753  _internal/api-ms-win-core-processthreads-l1-1-1.dll
+f023d47e44d3eea6b0743580f57e8c6ba81e79d5ebfa7da26250076c647b980e  _internal/api-ms-win-core-profile-l1-1-0.dll
+9746d8930704153578a628c010638a5f818ffe5a927e25591b108e256dc6afca  _internal/api-ms-win-core-rtlsupport-l1-1-0.dll
+7c53ae24c982d16ffd1bf7f918d115b11b7f30e57bc7feaa18cb9781e4abb926  _internal/api-ms-win-core-string-l1-1-0.dll
+56d9d62ca5dba79a6581b8d574a7d8b2a64a5ecb71e47dcf06ed0285708b1859  _internal/api-ms-win-core-synch-l1-1-0.dll
+f6482bbec5612c39ecb4822787a333f2b7570f7a5f922a4059be41ba957bb372  _internal/api-ms-win-core-synch-l1-2-0.dll
+272d02765fdd3582618236c2d309abba069642f9bc1062ede069d0c144e17007  _internal/api-ms-win-core-sysinfo-l1-1-0.dll
+8a0900788859d0eb51c2f48f50cc6ed376a120b518100fa20e11d7702ccde260  _internal/api-ms-win-core-sysinfo-l1-2-0.dll
+ff35de6c03812b332e140f17dade25c5dd4775156da9eeb1eaae3fddd27236ec  _internal/api-ms-win-core-timezone-l1-1-0.dll
+191ef3e98641a57296f19d572d8eb62489470ff1ef6030d136af170c2f835173  _internal/api-ms-win-core-util-l1-1-0.dll
 9ad3b203a1c35de546e07b5d937f532bd3a2bd1728dc504ac51e8e8af45995a8  _internal/charset_normalizer/cd.cp312-win_amd64.pyd
 afd9899943bc8f3901599cb808c27d4e9abe8d4d67cd1731b5411ac96275b1ba  _internal/charset_normalizer/md.cp312-win_amd64.pyd
 ccfffddcd3defb8d899026298af9af43bc186130f8483d77e97c93233d5f27d7  _internal/libcrypto-3.dll
@@ -372,5 +352,3 @@ b894e0c9a7d2b56f9f202de5044221cfc0938cbd9ffaca6b6793bba486e28081  _internal/tcl8
 d04d033efb45cf683b04ebe23b383bf2ea743891e2a6474a957b41da9b496f30  _internal/tkinterdnd2/tkdnd/win-x64/libtkdnd2.10.3.dll
 208ee1cd3cbad0828433ca7246b05be2b1ff5569983d27d296c0b38888585488  _internal/unicodedata.pyd
 a3a9487dd7a27be0296731513a5c1d9005bd3acf5861ccbe0aabca3984f51c4f  _internal/zlib1.dll
-
-The referenced license texts and remaining gaps are described in THIRD_PARTY_NOTICES.md.

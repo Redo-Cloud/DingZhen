@@ -145,3 +145,21 @@ def check(directory, current, *, load=fetch, pause=time.sleep):
         release = doc['releases'][target()]
         if version(release['version']) > version(current):
             return release
+
+
+class CheckInProgress(Exception):
+    """Another process is currently checking the same feed."""
+
+
+def check_now(directory, *, load=None):
+    """Fetch once, bypassing today's cache. A failed request must not mean 'up to date'."""
+    path = Path(directory) / 'updates.json'
+    with single_writer(path) as owner:
+        if not owner:
+            raise CheckInProgress()
+        doc = validate((load or fetch)())
+        try:
+            save(path, doc)
+        except OSError:
+            pass
+        return doc['releases'][target()]

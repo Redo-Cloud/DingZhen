@@ -74,4 +74,43 @@ class Rules(unittest.TestCase):
         m=Mock()
         assert not self.call(m) and not m.called
 
+ def test_manual_updates_with_warm_cache(self):
+    path=self.folder/'updates.json'
+    u.save(path,manifest('1.0.6'))
+    for current,latest in [('1.0.6','1.0.7'),('1.0.7','1.0.8')]:
+        doc=manifest('1.0.6')
+        doc['releases'][u.target()]['version']=latest
+        with patch('http.client.HTTPSConnection') as c:
+            response=c.return_value.getresponse.return_value
+            response.status=200
+            response.read.return_value=json.dumps(doc).encode()
+            self.assertEqual(u.check_manual(self.folder,current)['version'],latest)
+            self.assertEqual(u.cached(path),doc)
+            self.assertEqual(u.check(self.folder,current)['version'],latest)
+            c.assert_called_once()
+            c.return_value.request.assert_called_once()
+ def test_manual_failure_preserves_cache(self):
+    path=self.folder/'updates.json'
+    u.save(path,manifest('1.0.8'))
+    before=path.read_bytes()
+    for failure in (TimeoutError, OSError, ValueError, {}):
+        load=Mock(side_effect=[failure])
+        with self.assertRaises((OSError,ValueError,KeyError)):
+            u.check_manual(self.folder,'1.0.7',load=load)
+        load.assert_called_once()
+        self.assertEqual(path.read_bytes(),before)
+ def test_manual_lock(self):
+    with u.single_writer(self.folder/'updates.json') as owner:
+        self.assertTrue(owner)
+        load=Mock()
+        with self.assertRaises(BlockingIOError):
+            u.check_manual(self.folder,'1.0.7',load=load)
+        load.assert_not_called()
+ def test_manual_equal_or_older(self):
+    for v in ('1.0.6','1.0.7'):
+        load=Mock(return_value=manifest(v))
+        self.assertIsNone(u.check_manual(self.folder,'1.0.7',load=load))
+        load.assert_called_once()
+        self.assertEqual(u.cached(self.folder/'updates.json'),manifest(v))
+
 if __name__=='__main__':unittest.main(verbosity=2)

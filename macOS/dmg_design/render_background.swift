@@ -28,11 +28,9 @@ func draw() {
     divider.stroke()
     centerText("安装指南", 21, .semibold, 341, 0x142F58, left:334)
     centerText("双击左侧 PDF，跟着图示安装盯帧。", 15, .regular, 378, 0x455F80, left:334)
-    for (i, c) in [0x76C0FF,0x258BFF,0x175AE7].enumerated() {
-        let r = NSRect(x:325+i*18, y:22, width:14, height:10)
-        rgb(c).setFill()
-        NSBezierPath(roundedRect:r, xRadius:2.5,yRadius:2.5).fill()
-    }
+    guard let logo = NSImage(contentsOfFile: CommandLine.arguments[4]) else { exit(1) }
+    logo.draw(in: NSRect(x:337,y:12,width:26,height:26), from:.zero, operation:.sourceOver,
+              fraction:1, respectFlipped:true, hints:[.interpolation:NSImageInterpolation.high])
     centerText(CommandLine.arguments[2], 26, .semibold, 60, 0x13213C)
     centerText("将左侧的盯帧拖入右侧 Applications 文件夹", 15, .regular, 97, 0x465B77)
     centerText(CommandLine.arguments[3], 12, .medium, 29, 0x526E94, left:607)

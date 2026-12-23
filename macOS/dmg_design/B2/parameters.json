@@ -1,0 +1,22 @@
+{
+  "name": "盯帧",
+  "approved": "2026-12-22",
+  "source": "08",
+  "master": "DingZhen-B2.svg",
+  "brows": "B2",
+  "eyeShape": "原版圆眼",
+  "finish": "平面渐变",
+  "direction": "right",
+  "angleDegrees": 15,
+  "seamPercent": 0.6,
+  "widthPercent": 65,
+  "gazePercent": 69,
+  "bothBrows": {
+    "gapPercent": -3.1,
+    "lengthPercent": 120,
+    "strokePercent": 2.6,
+    "shapePercent": 100,
+    "rotationDegrees": 0,
+    "translateXPercent": 0
+  }
+}

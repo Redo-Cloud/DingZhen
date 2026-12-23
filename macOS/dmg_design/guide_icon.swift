@@ -34,10 +34,9 @@ let img = NSImage(size:NSSize(width:512,height:512),flipped:false){ _ in
     fold.close()
     color(0xC9E0FF).setFill()
     fold.fill()
-    for (i,c) in [0x77C3FF,0x268DFF,0x155CE8].enumerated(){
-        color(c).setFill()
-        NSBezierPath(roundedRect:NSRect(x:125+i*91,y:248,width:80,height:60), xRadius:10,yRadius:10).fill()
-    }
+    guard let logo = NSImage(contentsOfFile: CommandLine.arguments[2]) else { return false }
+    logo.draw(in: NSRect(x:164,y:213,width:154,height:154), from:.zero,
+              operation:.sourceOver, fraction:1)
     let badge=NSBezierPath(roundedRect:NSRect(x:47,y:72,width:289,height:128),xRadius:25,yRadius:25)
     NSGradient(starting:color(0x0751DB),ending:color(0x318BFF))!.draw(in:badge,angle:80)
     let txt=NSAttributedString(string:"PDF",attributes:[.font:NSFont.systemFont(ofSize:89,weight:.bold),.foregroundColor:NSColor.white])

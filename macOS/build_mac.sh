@@ -1,13 +1,13 @@
 #!/bin/bash
-# macOS 版本打包脚本（需在 Mac 上运行，Apple Silicon / Intel 均可）
+# macOS 版本打包脚本（需在 Mac 上运行，安装指南及随包第三方材料适用于 Apple 芯片）
 #
 # 使用方法：
 #   chmod +x build_mac.sh && ./build_mac.sh
 #
 # 产物：
 #   dist/盯帧·素材总览报告工具.app           本地可运行版（约 90-100 MB，内置 ffmpeg/ffprobe + 全部依赖）
-#   dist/盯帧·素材总览报告工具-V1.0.6.dmg           拖入 Applications 安装。当前脚本未对最终 DMG 签名和公证。
-#   dist/盯帧·素材总览报告工具-V1.0.6-macOS.zip     备选包（应用和使用说明）
+#   dist/盯帧·素材总览报告工具-V1.0.7.dmg           拖入 Applications 安装。当前脚本未对最终 DMG 签名和公证。
+#   dist/盯帧·素材总览报告工具-V1.0.7-macOS.zip     备选包（应用和使用说明）
 #
 # 签名双模式（自动检测）——解决"首次运行被提示不安全"问题：
 #
@@ -42,10 +42,13 @@ set -e
 
 SCRIPT_DIR="$( cd "$( dirname "$0" )" && pwd )"
 cd "$SCRIPT_DIR"
-if [[ -e build || -e dist || -L build || -L dist ]] || compgen -G '*.spec' >/dev/null; then
-    echo "请在没有 build、dist 和 .spec 文件的新工作副本中打包。" >&2
+
+# 在独立副本中打包，保留已有构建。
+if [[ -e build || -e dist || -L build || -L dist ]] || compgen -G "*.spec" >/dev/null; then
+    echo "请在没有 build、dist、spec 文件的独立工作副本中构建。" >&2
     exit 1
 fi
+
 
 PYTHON=python3
 [[ -x ".venv/bin/python" ]] && PYTHON=".venv/bin/python"
@@ -130,17 +133,16 @@ chmod +x "$FFMPEG_BUNDLE/bin/ffmpeg" "$FFMPEG_BUNDLE/bin/ffprobe"
 echo "  ✅ ffmpeg bundle 就绪 ($(du -sh "$FFMPEG_BUNDLE" | cut -f1))"
 
 # ---- PyInstaller 打包 ----
+"$PYTHON" -B dmg_design/generate_assets.py --icons-only
 echo ""
 echo "▶  PyInstaller 打包 (onedir + windowed)..."
-
-# 构建前已确认输出目录可用。
 
 "$PYTHON" -m PyInstaller --noconfirm --onedir --windowed \
   --name "$APP_NAME" \
   --osx-bundle-identifier "$BUNDLE_ID" \
   --icon dmg_design/app_icon.icns \
   --hidden-import=tkinterdnd2 \
-  --add-data "third_party:third_party" --collect-all tkinterdnd2 \
+  --add-data "dmg_design/app_icon_512.png:dmg_design" --add-data "third_party:third_party" --collect-all tkinterdnd2 \
   --collect-all reportlab \
   --collect-all pillow \
   --collect-all pymediainfo \
@@ -151,6 +153,27 @@ echo "▶  PyInstaller 打包 (onedir + windowed)..."
   --exclude-module=unittest \
   --exclude-module=pytest \
   main.py
+
+# tkinterdnd2 自带其他平台的动态库。只保留当前 Python 对应的目录。
+DND_TARGET=$("$PYTHON" -B - <<'PYDND'
+import platform, tkinter
+folder = {"arm64": "osx-arm64", "x86_64": "osx-x64"}[platform.machine()]
+print(folder + ("-tcl9" if tkinter.TclVersion >= 9 else ""))
+PYDND
+)
+for part in Frameworks Resources; do
+  DND_ROOT="$APP/Contents/$part/tkinterdnd2/tkdnd"
+  if [[ ! -d "$DND_ROOT/$DND_TARGET" ]]; then
+    echo "缺少拖放组件 $DND_TARGET" >&2
+    exit 1
+  fi
+  mkdir -p "build/other-tkdnd/$part"
+  for item in "$DND_ROOT"/*; do
+    if [[ "${item##*/}" != "$DND_TARGET" ]]; then
+      mv "$item" "build/other-tkdnd/$part/"
+    fi
+  done
+done
 
 PLIST="$APP/Contents/Info.plist"
 plutil -replace CFBundleShortVersionString -string "$APP_VERSION" "$PLIST"
@@ -195,7 +218,7 @@ sign_macho_inside_out() {
     fi
   done < <(find "$bundle/Contents" -type f -print0)
 
-  echo "  内层已签 $n 个 Mach-O（失败 $failed）"
+  echo "  内层已签 $n 个 Mach-O（失败 ${failed}）"
   if [ "$failed" -ne 0 ]; then
     return 1
   fi
@@ -286,7 +309,7 @@ STAGE="$(mktemp -d)"
   echo "$APP_NAME V$APP_VERSION"
   echo "适用于 Apple 芯片的 Mac。解压后将应用复制到「应用程序」文件夹。"
   if [[ "$NOTARIZED" != 1 ]]; then
-    echo "此测试版尚未通过 Apple 公证。系统可能阻止启动，请联系发布者获取公证版本。"
+    echo "此版本尚未通过 Apple 公证。系统可能阻止启动，请联系发布者获取公证版本。"
   fi
 } > "$STAGE/使用说明.txt"
 ( cd "$SCRIPT_DIR/dist" && zip -X -q -ry "$SCRIPT_DIR/$DIST_ZIP" "$APP_NAME.app" )
@@ -301,7 +324,7 @@ echo "▶  生成 DMG 磁盘映像（Finder 排版美化：背景图/图标位�
 "$SCRIPT_DIR/dmg_design/build_dmg.sh" "$APP" "$DIST_DMG" "$SCRIPT_DIR/dmg_design/preview_dmg.png"
 
 # 清理临时文件
-# 保留构建记录，便于排查打包问题。
+# 保留构建记录。
 rm -rf "$FFMPEG_BUNDLE"
 
 # ---- 汇总 ----
@@ -320,7 +343,7 @@ echo ""
 if [ "$NOTARIZED" = "1" ]; then
   echo "  已完成应用公证。最终 DMG 尚未签名或公证，请在发布前完成。"
 else
-  echo "  测试构建。应用未公证，不能保证在其他 Mac 上通过 Gatekeeper。"
+  echo "  应用未公证，不能保证在其他 Mac 上通过 Gatekeeper。"
 fi
 echo "  安装：双击 DMG，将应用拖入 Applications，复制完成后推出映像。"
 echo "========================================="

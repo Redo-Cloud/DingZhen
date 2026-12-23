@@ -31,7 +31,7 @@ from typing import List, Optional, Tuple, Dict
 
 APP_NAME = "盯帧·素材总览报告工具"
 # 正式版本号不含前缀。界面、PDF 页脚和发行包统一显示大写 V。
-APP_VERSION = "1.0.6"
+APP_VERSION = "1.0.7"
 APP_DISPLAY_VERSION = f"V{APP_VERSION}"
 APP_BUNDLE_ID = "app.dingzhen.materialreport"
 
@@ -1804,7 +1804,7 @@ class PDFReportBuilder:
             title=self.report_title, creator=f"{APP_NAME} {APP_DISPLAY_VERSION}"
         )
 
-        # 保留原有排版与分页。仅观察 ReportLab 在页面上实际放置的视频表格。
+        # 记录 ReportLab 实际放置的视频表格。
         self._detail_groups = []
         self._card_pages = {}
         original_after = doc.afterFlowable
@@ -1820,7 +1820,7 @@ class PDFReportBuilder:
         # 封面页模板（无页眉）
         cover_frame = Frame(1.5*cm, 1.2*cm, A4[0]-3.0*cm, A4[1]-2.7*cm, id='cover')
         # 正文页模板（有页眉页脚）
-        content_frame = Frame(1.5*cm, 1.0*cm, A4[0]-3.0*cm, A4[1]-2.8*cm, id='content')
+        content_frame = Frame(1.5*cm, 1.0*cm, A4[0]-3.0*cm, A4[1]-2.8*cm, topPadding=0, bottomPadding=4, id='content')
 
         doc.addPageTemplates([
             PageTemplate(id='cover', frames=cover_frame, onPage=self._draw_cover_bg),
@@ -2308,6 +2308,7 @@ class PDFReportBuilder:
         elements = []
         # 文件夹结构字号加大 2 号（note 9pt → 11pt）
         from reportlab.lib.styles import ParagraphStyle
+        from xml.sax.saxutils import escape
         tree_style = ParagraphStyle('tree', parent=self.styles['note'],
                                     fontSize=NOTE_SIZE + 2,
                                     leading=(NOTE_SIZE + 2) * 1.65)
@@ -2349,7 +2350,7 @@ class PDFReportBuilder:
             is_root_proxy_folder = is_proxy_folder("(根目录)", root_files)
 
             # 根文件夹标题
-            root_display = f'📁 {root_name}'
+            root_display = escape(root_name)
             if is_root_proxy_folder:
                 root_display += f' <font color="{HEX_BLUE_BADGE}"><b>[Proxy文件夹]</b></font>'
             elements.append(self.Paragraph(root_display, tree_style))
@@ -2407,7 +2408,7 @@ class PDFReportBuilder:
                         # 检查这个目录是否是Proxy文件夹
                         is_proxy = is_proxy_folder(current_full_path, current_dir_files)
 
-                        display_name = f'{name}'
+                        display_name = escape(name)
                         if is_proxy:
                             display_name += f' <font color="{HEX_BLUE_BADGE}"><b>[Proxy文件夹]</b></font>'
 
@@ -2477,6 +2478,18 @@ class PDFReportBuilder:
         self._detail_groups.append(((root, sub), videos, sum(m.is_audio_only for m in items),
                                     sum(m.is_image for m in items)))
 
+    def _folder_heading(self, root_name, subdir):
+        """文件夹和相对路径共用一行；长路径保留全文并自然换行。"""
+        from xml.sax.saxutils import escape
+        from reportlab.lib.styles import ParagraphStyle
+        name = root_name
+        if subdir != "(根目录)":
+            name += " / " + subdir.replace(chr(92), "/")
+        style = ParagraphStyle("folder_path", parent=self.styles["note"],
+                               fontSize=9.5, leading=13, spaceAfter=2.5,
+                               textColor=COLOR_NOTE)
+        return self.Paragraph(escape(name), style)
+
     def _build_details(self, metadatas: List[VideoMetadata], stats: dict):
         """构建文件明细页（紧凑版），按子文件夹分组展示，视频后接图片，纯图片文件夹单独展示"""
         elements = []
@@ -2509,13 +2522,9 @@ class PDFReportBuilder:
             by_root[root].append(m)
 
         if self.report_mode == "simple":
-            # 简洁模式：使用四帧布局
+            # 缩略图模式：首、中、尾三帧
             elements.extend(self._build_details_simple(by_root, avail_w))
             return elements
-
-        # 详细模式参数
-        thumb_col_w = 5.0 * self.cm  # 视频缩略图宽度5cm
-        info_col_w = avail_w - thumb_col_w - 0.1*self.cm  # 右侧内容区
 
         # 图片缩略图4cm宽度
         image_thumb_size = 4.0 * self.cm
@@ -2525,7 +2534,6 @@ class PDFReportBuilder:
         for root_folder, files in by_root.items():
             # 根文件夹标题（灰色字体，和子文件夹一致）
             root_name = os.path.basename(root_folder.rstrip('/\\')) or root_folder
-            root_para = self.Paragraph(f'📁 {root_name}', self.styles['note'])
 
             # 按子文件夹分组，所有文件都按子文件夹归类
             by_subdir: Dict[str, List[VideoMetadata]] = {}
@@ -2538,20 +2546,6 @@ class PDFReportBuilder:
             # 所有子文件夹按名称排序
             sorted_subs = sorted(by_subdir.items())
 
-            def add_subdir_header(items: list, subdir_name: str, depth: int = 1):
-                """添加子文件夹标题到列表，带缩进。
-                V69 起显示**相对路径**（如 A机/REEL_0007）——每个素材文件夹独立起页后，
-                只看叶子名（REEL_0007 / Card1）会分不清是哪个机位的文件夹。"""
-                if subdir_name != "(根目录)":
-                    items.append(self.Spacer(1, 0.08*self.cm))
-                    indent = "&nbsp;&nbsp;&nbsp;&nbsp;" * depth
-                    # 处理多层路径（路径含/表示嵌套）
-                    parts = subdir_name.replace(chr(92), "/").split("/")
-                    display_name = "/".join(parts)
-                    items.append(self.Paragraph(
-                        f'{indent}└ {display_name}', self.styles['note']))
-                    items.append(self.Spacer(1, 0.05*self.cm))
-
             def add_subdir_content(items: list, dir_files: list, is_first: bool = False):
                 """添加子文件夹内容（媒体+图片）到列表"""
                 # 分离媒体和图片
@@ -2561,9 +2555,10 @@ class PDFReportBuilder:
                 # 先展示媒体文件（V71：音频不再逐条出卡片，改用紧凑明细表）
                 video_files = [m for m in media_files if not m.is_audio_only]
                 audio_files = [m for m in media_files if m.is_audio_only]
-                for m in video_files:
-                    items.append(self._build_file_record(m, thumb_col_w, info_col_w))
-                    items.append(self.Spacer(1, 0.1*self.cm))
+                for i, m in enumerate(video_files):
+                    if i:
+                        items.append(self.Spacer(1, 0.1*self.cm))
+                    items.append(self._build_file_record(m, avail_w))
 
                 if audio_files:
                     items.extend(self._build_audio_table(audio_files, avail_w))
@@ -2574,12 +2569,11 @@ class PDFReportBuilder:
                     if media_files:
                         # 同文件夹有媒体，先加一个小间距
                         items.append(self.Spacer(1, 0.15*self.cm))
-                    items.append(self.Paragraph(f"📷 图片（{len(processed_images)}张）", self.styles['note']))
+                    items.append(self.Paragraph(f"图片（{len(processed_images)}张）", self.styles['note']))
                     items.append(self.Spacer(1, 0.08*self.cm))
                     items.extend(self._build_image_grid(processed_images, image_thumb_size, cols_per_row, avail_w))
 
             # V69：**每个素材文件夹一律独立起页**（含"文件夹结构"之后的第一个）
-            root_header_done = False
             for subdir, dir_files in sorted_subs:
                 # 先产出正文，正文为空则该素材文件夹不占一页
                 # （如 RAW 已被同名 JPG 收编、或全部素材无法抽取——否则会出现"只有标题"的半空页）
@@ -2587,24 +2581,11 @@ class PDFReportBuilder:
                 add_subdir_content(body, dir_files)
                 if not body:
                     continue
-                sub_items = []
-                if not root_header_done:
-                    # 根文件夹标题只出现在该根的第一页
-                    sub_items.append(root_para)
-                    sub_items.append(self.Spacer(1, 0.05*self.cm))
-                    root_header_done = True
-                add_subdir_header(sub_items, subdir)
-                sub_items.extend(body)
+                sub_items = [self._folder_heading(root_name, subdir), *body]
                 self._record_group(root_folder, subdir, dir_files)
                 elements.append(self.PageBreak())
                 # 子文件夹标题和第一条内容不被拆分
                 elements.append(self.KeepTogether(sub_items))
-            if not root_header_done:
-                # 该根下没有任何可展示的子文件夹，只放根标题
-                elements.append(root_para)
-
-            elements.append(self.Spacer(1, 0.15*self.cm))
-
         return elements
 
     def _build_image_grid(self, images: List[VideoMetadata], thumb_size: float, cols: int, avail_w: float) -> list:
@@ -2752,108 +2733,107 @@ class PDFReportBuilder:
         ]))
 
         elements.append(CondPageBreak(2.6 * self.cm))   # 别让标题落单在页底
-        elements.append(self.Paragraph(f"♪ 音频（{len(audios)} 个）", self.styles['note']))
+        elements.append(self.Paragraph(f"音频（{len(audios)} 个）", self.styles['note']))
         elements.append(self.Spacer(1, 0.12 * self.cm))
         elements.append(table)
         elements.append(self.Spacer(1, 0.15 * self.cm))
         return elements
+
+    def _video_thumbnail(self, path, source, col_w):
+        """两种报告用同一个取景框，竖屏等比缩放，图片本身不裁切。"""
+        if path and os.path.isfile(path):
+            try:
+                ratio = (source.thumb_height / source.thumb_width
+                         if source.thumb_width > 0 and source.thumb_height > 0
+                         else source.display_ratio)
+                width = col_w - 0.15 * self.cm
+                height = min(width * ratio, width * 9 / 16)
+                return self.Image(path, width=height / ratio, height=height)
+            except (AttributeError, OSError, ValueError, ZeroDivisionError):
+                pass
+        return self.Paragraph("无法预览", self.styles['note_center'])
+
+    def _video_card(self, meta, avail_w, images, params):
+        """共用标题、外框、图文基线和最小高度。长标题与多行参数可自然增高。"""
+        from xml.sax.saxutils import escape
+        style = self.styles['filename']
+        badges = ""
+        if meta.is_anomaly or meta.is_portrait:
+            badges += f' <font color="{HEX_RED_DARK}"><b>[特殊]</b></font>'
+        if meta.need_verify:
+            badges += f' <font color="{HEX_BLUE_BADGE}"><b>[待确认]</b></font>'
+        badges += proxy_badge_html(meta, style.fontSize)
+        title = self.Paragraph(f"<b>{escape(meta.filename)}</b>{badges}", style)
+        col_w = avail_w / 4
+        min_h = (col_w - 0.15 * self.cm) * 9 / 16
+        widths = [col_w] * len(images) + [avail_w - 8 - col_w * len(images)]
+        # 16:9 卡片高 89.92 pt。8 张 + 7 个 1 mm 间隔 + 单行目录标题共 754.7 pt。
+        media = self.Table([images + [params]], colWidths=widths, minRowHeights=[min_h])
+        media.setStyle(self.TableStyle([
+            ('VALIGN', (0,0), (-1,-1), 'MIDDLE'),
+            ('ALIGN', (0,0), (-2,0), 'CENTER'),
+            ('LEFTPADDING', (0,0), (-1,-1), 0),
+            ('RIGHTPADDING', (0,0), (-1,-1), 0),
+            ('LEFTPADDING', (-1,0), (-1,0), 10 if len(images) == 1 else 5),
+            ('TOPPADDING', (0,0), (-1,-1), 0),
+            ('BOTTOMPADDING', (0,0), (-1,-1), 0),
+        ]))
+        card = self.Table([[title], [media]], colWidths=[avail_w])
+        card.setStyle(self.TableStyle([
+            ('BACKGROUND', (0,0), (-1,-1), COLOR_BG_ANOMALY if meta.is_anomaly else COLOR_WHITE),
+            ('BOX', (0,0), (-1,-1), 0.4, COLOR_BORDER),
+            ('TOPPADDING', (0,0), (0,0), 1.5),
+            ('BOTTOMPADDING', (0,0), (0,0), 2.5),
+            ('TOPPADDING', (0,1), (0,1), 0),
+            ('BOTTOMPADDING', (0,1), (0,1), 2),
+            ('LEFTPADDING', (0,0), (-1,-1), 4),
+            ('RIGHTPADDING', (0,0), (-1,-1), 4),
+        ]))
+        card._dz_video_group = (meta.root_folder, meta.folder_group)
+        return self.KeepTogether(card)
 
     def _build_details_simple(self, by_root: Dict[str, List[VideoMetadata]], avail_w: float):
         """简洁模式视频布局：3帧缩略图+右侧参数布局，每个素材文件夹一律独立起页（V69）"""
         from reportlab.lib.styles import ParagraphStyle
         elements = []
 
-        # 缩略图尺寸4cm，4个均匀分布
-        thumb_size = 4.0 * self.cm
-        thumb_padding = (avail_w - thumb_size * 4) / 5  # 间距
-
         # 图片缩略图4cm宽度
         image_thumb_size = 4.0 * self.cm
         image_padding = 0.2 * self.cm
         cols_per_row = max(1, int(avail_w / (image_thumb_size + image_padding)))
 
-        # 3张缩略图+右侧参数的布局，计算尺寸
-        thumb_count = 3
-        col_w = avail_w / (thumb_count + 1)  # 3张缩略图 + 1列参数 = 4列
-        actual_thumb_size = col_w - 0.15*self.cm
+        col_w = avail_w / 4
 
-        def make_thumb_cell(thumb_path: str, img_source):
-            """生成单个缩略图单元格"""
-            if not thumb_path or not os.path.exists(thumb_path):
-                return self.Paragraph("无法预览", self.styles['note_center'])
-            try:
-                if img_source.thumb_width > 0 and img_source.thumb_height > 0:
-                    ratio = img_source.thumb_height / img_source.thumb_width
-                else:
-                    ratio = getattr(img_source, 'display_ratio', 9/16)
-                dw = actual_thumb_size
-                dh = dw * ratio
-                max_h = actual_thumb_size * 0.62  # 卡片高度再缩减5%（原0.66）
-                if dh > max_h:
-                    dh = max_h
-                    dw = dh / ratio
-                return self.Image(thumb_path, width=dw, height=dh)
-            except Exception:
-                return self.Paragraph("无法预览", self.styles['note_center'])
+        def make_simple_card(meta: VideoMetadata):
+            has_proxy = meta.has_proxy and meta.proxy_meta is not None
+            img_source = meta.proxy_meta if has_proxy else meta
+            thumb_paths = self._pad_thumbs_to3(img_source.multi_thumbs, img_source.thumbnail_path)
+            images = [self._video_thumbnail(path, img_source, col_w) for path in thumb_paths]
+            # 参数：竖排，右侧（行距 1.5 倍）；异常字段标红。
+            # V67：默认 4 行（分辨率/大小/帧率/时长）；**编码异常时补一行**——
+            # 否则"编码差异"在缩略图模式里完全看不出来（只有 [特殊] 徽章、没有红字，
+            # 表现为"多个特殊参数只标红一个"）。竖屏本身也是特殊 → 分辨率标红。
+            small_body = ParagraphStyle('small_body', parent=self.styles['body'],
+                                       fontSize=8.5, leading=8.5*1.5)  # 行距放大到正常值 1.5 倍
+            red_small_body = ParagraphStyle('red_small_body', parent=small_body,
+                                            textColor=COLOR_RED)
+            af = getattr(meta, 'anomaly_fields', set())
+            res_special = ('resolution' in af) or getattr(meta, 'is_portrait', False)
+            # 缩略图模式时长不显示帧数，用简化格式
+            dur_text = format_duration(meta.duration) if meta.duration > 0 else "—"
+            param_rows = [
+                [self.Paragraph(f"分辨率: {meta.resolution}",
+                                red_small_body if res_special else small_body)],
+                [self.Paragraph(f"大小: {format_file_size(meta.file_size)}", small_body)],
+                [self.Paragraph(f"帧率: {meta.frame_rate_str}",
+                                red_small_body if 'framerate' in af else small_body)],
+            ]
+            if 'codec' in af:
+                param_rows.append(
+                    [self.Paragraph(f"编码: {meta.codec_display}", red_small_body)])
+            param_rows.append([self.Paragraph(f"时长: {dur_text}", small_body)])
 
-        def make_media_block(meta: VideoMetadata):
-            """生成3张缩略图+右侧参数的内容块"""
-            proxy_meta = getattr(meta, 'proxy_meta', None)
-            has_proxy = getattr(meta, 'has_proxy', False) and proxy_meta is not None and not meta.is_audio_only
-
-            if meta.is_audio_only:
-                ph = self.Paragraph("♪ 音频", self.styles['note_center'])
-                audio_row = [ph, ph, ph]
-                # 音频参数
-                param_rows = [
-                    [self.Paragraph(f"大小: {format_file_size(meta.file_size)}", self.styles['body'])],
-                    [self.Paragraph(f"时长: {format_duration_audio(meta.duration)}", self.styles['body'])],
-                    [self.Paragraph(f"编码: {meta.audio_codec[:18].upper()}", self.styles['body'])],
-                    [self.Paragraph(f"声道: {meta.channel_config}", self.styles['body'])],
-                ]
-            else:
-                # 缩略图路径：原视频3帧，代理用3张代理图
-                # V70：不足 3 张时**用现有的几张铺满**，不再整组退化成"同一张重复 3 次"——
-                # 旧写法 len>=3 不成立就 [thumbnail_path]*3，DV 素材只抽到 2 张时会显示三格同图。
-                if has_proxy:
-                    src_thumbs = getattr(proxy_meta, 'multi_thumbs', None)
-                    thumb_paths = self._pad_thumbs_to3(src_thumbs, proxy_meta.thumbnail_path)
-                    img_source = proxy_meta
-                else:
-                    src_thumbs = getattr(meta, 'multi_thumbs', None)
-                    thumb_paths = self._pad_thumbs_to3(src_thumbs, meta.thumbnail_path)
-                    img_source = meta
-
-                audio_row = [
-                    make_thumb_cell(thumb_paths[0], img_source),
-                    make_thumb_cell(thumb_paths[1], img_source),
-                    make_thumb_cell(thumb_paths[2], img_source),
-                ]
-                # 参数：竖排，右侧（行距 1.5 倍）；异常字段标红。
-                # V67：默认 4 行（分辨率/大小/帧率/时长）；**编码异常时补一行**——
-                # 否则"编码差异"在缩略图模式里完全看不出来（只有 [特殊] 徽章、没有红字，
-                # 表现为"多个特殊参数只标红一个"）。竖屏本身也是特殊 → 分辨率标红。
-                small_body = ParagraphStyle('small_body', parent=self.styles['body'],
-                                           fontSize=8.5, leading=8.5*1.5)  # 行距放大到正常值 1.5 倍
-                red_small_body = ParagraphStyle('red_small_body', parent=small_body,
-                                                textColor=COLOR_RED)
-                af = getattr(meta, 'anomaly_fields', set())
-                res_special = ('resolution' in af) or getattr(meta, 'is_portrait', False)
-                # 缩略图模式时长不显示帧数，用简化格式
-                dur_text = format_duration(meta.duration) if meta.duration > 0 else "—"
-                param_rows = [
-                    [self.Paragraph(f"分辨率: {meta.resolution}",
-                                    red_small_body if res_special else small_body)],
-                    [self.Paragraph(f"大小: {format_file_size(meta.file_size)}", small_body)],
-                    [self.Paragraph(f"帧率: {meta.frame_rate_str}",
-                                    red_small_body if 'framerate' in af else small_body)],
-                ]
-                if 'codec' in af:
-                    param_rows.append(
-                        [self.Paragraph(f"编码: {meta.codec_display}", red_small_body)])
-                param_rows.append([self.Paragraph(f"时长: {dur_text}", small_body)])
-
-            param_table = self.Table(param_rows, colWidths=[col_w])
+            param_table = self.Table(param_rows, colWidths=[col_w - 13])
             param_table.setStyle(self.TableStyle([
                 ('VALIGN', (0,0), (-1,-1), 'MIDDLE'),
                 ('ALIGN', (0,0), (-1,-1), 'LEFT'),
@@ -2863,43 +2843,7 @@ class PDFReportBuilder:
                 ('RIGHTPADDING', (0,0), (-1,-1), 2),
             ]))
 
-            # 3张图 + 参数 = 1行4列
-            media_row = audio_row + [param_table]
-            media_table = self.Table([media_row], colWidths=[col_w]*4)
-            media_table.setStyle(self.TableStyle([
-                ('VALIGN', (0,0), (-1,-1), 'MIDDLE'),
-                ('ALIGN', (0,0), (-1,-1), 'CENTER'),
-                ('TOPPADDING', (0,0), (-1,-1), 1),
-                ('BOTTOMPADDING', (0,0), (-1,-1), 1),
-            ]))
-            return media_table
-
-        def make_simple_card(meta: VideoMetadata):
-            """简洁模式卡片：文件名 + 3缩略图+右侧参数（高度缩小约10%）"""
-            badges = ""
-            if meta.is_anomaly or meta.is_portrait:
-                badges += f' <font color="{HEX_RED_DARK}"><b>[特殊]</b></font>'
-            if getattr(meta, 'has_proxy', False):
-                # V57：代理徽章字号比文件名小（见 proxy_badge_html），参数不一致时附具体差异项
-                badges += proxy_badge_html(meta, self.styles['filename'].fontSize)
-            name_text = f"<b>{meta.filename}</b>{badges}"
-            name_para = self.Paragraph(name_text, self.styles['filename'])
-
-            media_block = make_media_block(meta)
-            card = self.Table([[name_para], [media_block]], colWidths=[avail_w])
-            bg = COLOR_BG_ANOMALY if meta.is_anomaly else COLOR_WHITE
-            card.setStyle(self.TableStyle([
-                ('BACKGROUND', (0,0), (-1,-1), bg),
-                ('BOX', (0,0), (-1,-1), 0.4, COLOR_BORDER),
-                ('TOPPADDING', (0,0), (0,0), 2),
-                ('BOTTOMPADDING', (0,0), (0,0), 4),  # 卡片高度再缩减5%（原5）
-                ('TOPPADDING', (0,1), (0,1), 0),
-                ('BOTTOMPADDING', (0,1), (0,1), 2),
-                ('LEFTPADDING', (0,0), (-1,-1), 4),
-                ('RIGHTPADDING', (0,0), (-1,-1), 4),
-            ]))
-            card._dz_video_group = (meta.root_folder, meta.folder_group)
-            return self.KeepTogether(card)
+            return self._video_card(meta, avail_w, images, param_table)
 
         # 按子文件夹遍历（V69 分页策略）：**每个素材文件夹一律独立起页**，
         # 包括「文件夹结构」之后的第一个素材文件夹。
@@ -2916,7 +2860,6 @@ class PDFReportBuilder:
 
             sorted_subs = sorted(by_subdir.items())
 
-            root_header_done = False
             for subdir, dir_files in sorted_subs:
                 dir_files.sort(key=lambda x: x.filename.lower())
                 # 分离媒体和图片
@@ -2928,31 +2871,16 @@ class PDFReportBuilder:
                 self._record_group(root_folder, subdir, media_files + image_files)
                 elements.append(self.PageBreak())  # V69：每个素材文件夹独立起页
 
-                # 直接追加到 elements，不再用 KeepTogether 包"整个子文件夹块"——
-                # V60 实测：外层 KeepTogether 套内层 KeepTogether（卡片）会让 reportlab
-                # 每个块强制独占一页（wrap 返回 0xffffff 强制 split），这正是"一页一张卡"的真凶。
-                # 现在只保留卡片自身的单层 KeepTogether（保证卡片不被拦腰截断），块级不再包。
-                # 根文件夹标题只在第一个子文件夹块出现，避免单独一页
-                if not root_header_done:
-                    elements.append(self.Paragraph(f'📁 {root_name}', self.styles['note']))
-                    elements.append(self.Spacer(1, 0.05*self.cm))
-                    root_header_done = True
-
-                if subdir != "(根目录)":
-                    elements.append(self.Spacer(1, 0.08*self.cm))
-                    indent = "&nbsp;&nbsp;&nbsp;&nbsp;"
-                    # V69：显示相对路径（A机/REEL_0007、B机/Card1），独立起页后仍能分辨是哪个机位
-                    display_name = "/".join(subdir.replace(chr(92), "/").split("/"))
-                    elements.append(self.Paragraph(f'{indent}└ {display_name}', self.styles['note']))
-                    elements.append(self.Spacer(1, 0.05*self.cm))
+                elements.append(self._folder_heading(root_name, subdir))
 
                 # 媒体文件
                 # V71：音频不再走卡片（3 个「♪ 音频」占位纯属浪费），改用紧凑明细表
                 video_files = [m for m in media_files if not m.is_audio_only]
                 audio_files = [m for m in media_files if m.is_audio_only]
-                for m in video_files:
+                for i, m in enumerate(video_files):
+                    if i:
+                        elements.append(self.Spacer(1, 0.1*self.cm))
                     elements.append(make_simple_card(m))
-                    elements.append(self.Spacer(1, 0.10*self.cm))
 
                 # 音频明细表（每个素材文件夹内的音频集中一张表）
                 if audio_files:
@@ -2962,11 +2890,9 @@ class PDFReportBuilder:
                 if image_files:
                     if media_files:
                         elements.append(self.Spacer(1, 0.12*self.cm))
-                    elements.append(self.Paragraph(f"📷 图片（{len(image_files)}张）", self.styles['note']))
+                    elements.append(self.Paragraph(f"图片（{len(image_files)}张）", self.styles['note']))
                     elements.append(self.Spacer(1, 0.08*self.cm))
                     elements.extend(self._build_image_grid(image_files, image_thumb_size, cols_per_row, avail_w))
-
-                elements.append(self.Spacer(1, 0.15*self.cm))
 
         return elements
 
@@ -2975,16 +2901,12 @@ class PDFReportBuilder:
         style = self.styles['param_value_red'] if is_anomaly_field else self.styles['param_value']
         return self.Paragraph(str(text), style)
 
-    def _build_file_record(self, meta: VideoMetadata, thumb_w: float, info_w: float):
-        """构建单个文件的记录卡片（紧凑版，目标:每页≥7条）"""
-        af = getattr(meta, 'anomaly_fields', set())
-
-        # 左侧缩略图
-        compact_thumb_w = 5.0 * self.cm
-        actual_thumb_col = compact_thumb_w + 0.15 * self.cm
-        proxy_meta = getattr(meta, 'proxy_meta', None)
-        has_proxy = getattr(meta, 'has_proxy', False) and proxy_meta is not None and not meta.is_audio_only
-
+    def _build_file_record(self, meta: VideoMetadata, avail_w: float):
+        """参数模式：首行文件名，下一行一张缩略图与两列参数。"""
+        af = meta.anomaly_fields
+        col_w = avail_w / 4
+        proxy_meta = meta.proxy_meta
+        has_proxy = meta.has_proxy and proxy_meta is not None
         if meta.error:
             # 错误文件
             full_table = self.Table([[
@@ -2992,7 +2914,7 @@ class PDFReportBuilder:
                 self.Paragraph(
                     f'<b>{meta.filename}</b> <font color="{HEX_RED_DARK}">读取失败：{meta.error_msg}</font>',
                     self.styles['body'])
-            ]], colWidths=[actual_thumb_col, info_w])
+            ]], colWidths=[col_w, avail_w - col_w])
             full_table.setStyle(self.TableStyle([
                 ('BACKGROUND', (0, 0), (-1, -1), COLOR_BG_ANOMALY),
                 ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
@@ -3009,55 +2931,17 @@ class PDFReportBuilder:
 
         # 优先使用代理文件的缩略图
         thumb_source = proxy_meta if has_proxy else meta
-        if thumb_source.thumbnail_path and os.path.exists(thumb_source.thumbnail_path):
-            if thumb_source.thumb_width > 0 and thumb_source.thumb_height > 0:
-                ratio = thumb_source.thumb_height / thumb_source.thumb_width
-            else:
-                ratio = getattr(thumb_source, 'display_ratio', 9/16)
-            display_w = compact_thumb_w
-            display_h = display_w * ratio
-            max_h = 4.0 * self.cm  # 缩略图宽度5.0cm，最大高约0.8倍
-            if display_h > max_h:
-                display_h = max_h
-                display_w = display_h / ratio
-            try:
-                thumb_img = self.Image(thumb_source.thumbnail_path, width=display_w, height=display_h)
-            except Exception:
-                thumb_img = self.Paragraph("无法预览", self.styles['note_center'])
-        else:
-            thumb_img = self.Paragraph("无法预览", self.styles['note_center'])
-
-        # 文件名 + 徽章
-        badges = ""
-        if meta.is_anomaly or meta.is_portrait:
-            badges += f' <font color="{HEX_RED_DARK}"><b>[特殊]</b></font>'
-        if meta.need_verify:
-            badges += f' <font color="{HEX_BLUE_BADGE}"><b>[待确认]</b></font>'
-
-        # 参数区使用更紧凑的行间距（卡片整体压缩）
+        thumb_img = self._video_thumbnail(thumb_source.thumbnail_path, thumb_source, col_w)
         from reportlab.lib.styles import ParagraphStyle
-        compact_label = ParagraphStyle('cl', parent=self.styles['param_label'],
-                                        fontSize=9, leading=11)
-        compact_value = ParagraphStyle('cv', parent=self.styles['param_value'],
-                                        fontSize=9.5, leading=12)
-        # 文件名字号缩小 2pt（V2 调整）；代理徽章再小一档（V57，见 proxy_badge_html）
-        compact_filename = ParagraphStyle('cfn', parent=self.styles['filename'],
-                                          fontSize=FILENAME_SIZE - 2,
-                                          leading=(FILENAME_SIZE - 2) * 1.12)
-        compact_value_red = ParagraphStyle('cvr', parent=self.styles['param_value_red'],
-                                            fontSize=9.5, leading=12)
-
-        # V57：代理徽章字号比文件名小，参数不一致时附具体差异项
-        if getattr(meta, 'has_proxy', False):
-            badges += proxy_badge_html(meta, compact_filename.fontSize)
-
-        L = compact_label
-        name_row = self.Paragraph(f"<b>{meta.filename}</b>{badges}", compact_filename)
-
-        # 参数标签宽度（紧凑）
-        col_w = info_w / 2
-        lbl_w = col_w * 0.25
-        val_w = col_w * 0.75 - 2
+        from reportlab.lib.colors import HexColor
+        # 五行参数均分标准 16:9 画面高度；换行时让表格自行扩高。
+        leading = (col_w - 0.15 * self.cm) * 9 / 16 / 5
+        L = ParagraphStyle('video_label', parent=self.styles['param_label'],
+                           fontSize=9, leading=leading, textColor=HexColor('#71717A'))
+        compact_value = ParagraphStyle('video_value', parent=self.styles['param_value'],
+                                       fontSize=9.5, leading=leading)
+        compact_value_red = ParagraphStyle('video_red', parent=self.styles['param_value_red'],
+                                           fontSize=9.5, leading=leading)
 
         def make_value_para(text, anomaly_key=None, force_red=False):
             """创建参数值段落，支持蓝字追加代理信息。
@@ -3066,82 +2950,37 @@ class PDFReportBuilder:
             style = compact_value_red if is_red else compact_value
             return self.Paragraph(str(text), style)
 
-        # 构建带代理信息的参数值
-        if meta.is_audio_only:
-            size_text = format_file_size(meta.file_size)
-            param_rows = [
-                [self.Paragraph("创建", L), make_value_para(format_timestamp(meta.created_time)),
-                 self.Paragraph("大小", L), make_value_para(size_text)],
-                [self.Paragraph("时长", L), make_value_para(format_duration_audio(meta.duration)),
-                 self.Paragraph("容器", L), make_value_para(meta.container)],
-                [self.Paragraph("音频编码", L), make_value_para(meta.audio_codec.upper() if meta.audio_tracks > 0 else "—"),
-                 self.Paragraph("采样率", L), make_value_para(format_sample_rate(meta.sample_rate) if meta.sample_rate else "—")],
-                [self.Paragraph("声道", L), make_value_para(meta.channel_config if meta.audio_tracks > 0 else "—"),
-                 self.Paragraph("位深", L), make_value_para(meta.bit_depth or "—")],
-                [self.Paragraph("音轨数", L), make_value_para(f"{meta.audio_tracks}条"),
-                 self.Paragraph("类型", L), make_value_para("纯音频")],
-            ]
-        else:
-            # 大小：追加代理大小（蓝字括号）
-            size_text = format_file_size(meta.file_size)
-            res_text = meta.resolution
-            if has_proxy:
-                size_text += f' <font color="{HEX_BLUE_BADGE}">({format_file_size(proxy_meta.file_size)})</font>'
-                res_text += f' <font color="{HEX_BLUE_BADGE}">({proxy_meta.resolution})</font>'
+        # 大小：追加代理大小（蓝字括号）
+        size_text = format_file_size(meta.file_size)
+        res_text = meta.resolution
+        if has_proxy:
+            size_text += f' <font color="{HEX_BLUE_BADGE}">({format_file_size(proxy_meta.file_size)})</font>'
+            res_text += f' <font color="{HEX_BLUE_BADGE}">({proxy_meta.resolution})</font>'
 
-            param_rows = [
-                [self.Paragraph("创建", L), make_value_para(format_timestamp(meta.created_time)),
-                 self.Paragraph("分辨率", L), make_value_para(
-                     res_text, 'resolution', force_red=getattr(meta, 'is_portrait', False))],
-                [self.Paragraph("大小", L), make_value_para(size_text),
-                 self.Paragraph("帧率", L), make_value_para(meta.frame_rate_str, 'framerate')],
-                [self.Paragraph("时长", L), make_value_para(format_duration_detail(meta.duration, meta.frame_rate_val)),
-                 self.Paragraph("色度", L), make_value_para(meta.chroma_subsampling)],
-                [self.Paragraph("容器", L), make_value_para(meta.container),
-                 self.Paragraph("音轨", L), make_value_para(f"{meta.audio_tracks}条")],
-                [self.Paragraph("编码", L), make_value_para(meta.codec_display, 'codec'),
-                 self.Paragraph("声道", L), make_value_para(meta.channel_config if meta.audio_tracks > 0 else "—")],
-            ]
+        param_rows = [
+            [self.Paragraph("创建", L), make_value_para(format_timestamp(meta.created_time)),
+             self.Paragraph("分辨率", L), make_value_para(
+                 res_text, 'resolution', force_red=getattr(meta, 'is_portrait', False))],
+            [self.Paragraph("大小", L), make_value_para(size_text),
+             self.Paragraph("帧率", L), make_value_para(meta.frame_rate_str, 'framerate')],
+            [self.Paragraph("时长", L), make_value_para(format_duration_detail(meta.duration, meta.frame_rate_val)),
+             self.Paragraph("色度", L), make_value_para(meta.chroma_subsampling)],
+            [self.Paragraph("容器", L), make_value_para(meta.container),
+             self.Paragraph("音轨", L), make_value_para(f"{meta.audio_tracks}条")],
+            [self.Paragraph("编码", L), make_value_para(meta.codec_display, 'codec'),
+             self.Paragraph("声道", L), make_value_para(meta.channel_config if meta.audio_tracks > 0 else "—")],
+        ]
 
-        param_table = self.Table(param_rows, colWidths=[lbl_w, val_w, lbl_w, val_w])
+        info_w = avail_w - 8 - col_w - 10
+        param_table = self.Table(param_rows, colWidths=[37, 151, 42, info_w - 230])
         param_table.setStyle(self.TableStyle([
-            ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
-            ('LEFTPADDING', (0, 0), (-1, -1), 0),
-            ('RIGHTPADDING', (0, 0), (-1, -1), 1),
-            ('TOPPADDING', (0, 0), (-1, -1), 0.25),  # 行间距再缩减50%
-            ('BOTTOMPADDING', (0, 0), (-1, -1), 0.25),
+            ('VALIGN', (0,0), (-1,-1), 'MIDDLE'),
+            ('LEFTPADDING', (0,0), (-1,-1), 0),
+            ('RIGHTPADDING', (0,0), (-1,-1), 1),
+            ('TOPPADDING', (0,0), (-1,-1), 0),
+            ('BOTTOMPADDING', (0,0), (-1,-1), 0),
         ]))
-
-        info_content = [[name_row], [param_table]]
-        info_table = self.Table(info_content, colWidths=[info_w - 4])
-        info_table.setStyle(self.TableStyle([
-            ('VALIGN', (0, 0), (-1, -1), 'TOP'),
-            ('LEFTPADDING', (0, 0), (-1, -1), 0),
-            ('RIGHTPADDING', (0, 0), (-1, -1), 0),
-            ('TOPPADDING', (0, 0), (0, 0), 0),
-            ('BOTTOMPADDING', (0, 0), (0, 0), 3),  # 文件名与参数表间距
-            ('TOPPADDING', (0, 1), (0, 1), 0),
-            ('BOTTOMPADDING', (0, 1), (0, 1), 0),
-        ]))
-
-        # 外框
-        bg_color = COLOR_BG_ANOMALY if meta.is_anomaly else COLOR_WHITE
-        full_table = self.Table([[thumb_img, info_table]], colWidths=[actual_thumb_col, info_w])
-        full_table.setStyle(self.TableStyle([
-            ('BACKGROUND', (0, 0), (-1, -1), bg_color),
-            ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
-            ('ALIGN', (0, 0), (0, 0), 'CENTER'),
-            ('BOX', (0, 0), (-1, -1), 0.4, COLOR_BORDER),
-            ('TOPPADDING', (0, 0), (-1, -1), 1.5),
-            ('BOTTOMPADDING', (0, 0), (-1, -1), 1.5),
-            ('LEFTPADDING', (0, 0), (0, 0), 2),
-            ('LEFTPADDING', (1, 0), (1, 0), 8),
-            ('RIGHTPADDING', (0, 0), (-1, -1), 4),
-            ('LINEAFTER', (0, 0), (0, 0), 0.3, COLOR_BORDER),
-        ]))
-
-        full_table._dz_video_group = (meta.root_folder, meta.folder_group)
-        return self.KeepTogether(full_table)
+        return self._video_card(meta, avail_w, [thumb_img], param_table)
 
 
 # ============================================================
@@ -4553,6 +4392,8 @@ def run_gui():
             self.after(100, self._poll_progress)
             self.after(2000, self._watch_theme)
             self._update_win = None
+            self._checking_updates = False
+            self._manual_status = tk.StringVar(self)
             self.after(1200, self._start_updates)
 
             if use_dnd:
@@ -5238,33 +5079,77 @@ def run_gui():
             except tk.TclError:
                 pass
 
-        def _start_updates(self):
+        def _start_updates(self, manual=False):
+            if self._checking_updates:
+                return
+            import dz_updates
+            self._checking_updates = True
+            self._set_check_enabled(False)
+            if manual:
+                self._manual_status.set('正在检查更新…')
             result = queue.Queue()
 
             def worker():
                 try:
-                    import dz_updates
-                    notice = dz_updates.check(os.path.dirname(_history_path()), APP_VERSION)
+                    directory = os.path.dirname(_history_path())
+                    if manual:
+                        release = dz_updates.check_now(directory)
+                    else:
+                        release = dz_updates.check(directory, APP_VERSION)
+                    result.put((release, ''))
+                except dz_updates.CheckInProgress:
+                    result.put((None, '其他窗口正在检查，请稍后重试。'))
                 except Exception:
-                    notice = None
-                result.put(notice)
+                    result.put((None, '暂时无法检查更新，请稍后重试。'))
 
             def receive():
                 try:
-                    release = result.get_nowait()
+                    release, error = result.get_nowait()
                 except queue.Empty:
-                    self.after(350, receive)
+                    self.after(150, receive)
                     return
-                if release:
+                self._checking_updates = False
+                self._set_check_enabled(True)
+                if error:
+                    if manual:
+                        self._manual_status.set(error)
+                    return
+                if not release:
+                    return
+                remote = release['version']
+                if dz_updates.version(remote) > dz_updates.version(APP_VERSION):
+                    if self._update_win is not None and self._update_win.winfo_exists():
+                        self._update_win.destroy()
                     self._release = release
                     self.update_btn.pack(side='right', before=self.status_label, padx=px(8))
+                    self._manual_status.set('发现新版本 V' + remote)
+                    if manual and self._info_open():
+                        self._show_update()
+                elif manual:
+                    self.update_btn.pack_forget()
+                    self._release = None
+                    if self._update_win is not None and self._update_win.winfo_exists():
+                        self._update_win.destroy()
+                    if remote == APP_VERSION:
+                        self._manual_status.set('已是最新版本 ' + APP_DISPLAY_VERSION)
+                    else:
+                        self._manual_status.set('当前 ' + APP_DISPLAY_VERSION + '，官网版本 V' + remote)
 
             threading.Thread(target=worker, name='version-check', daemon=True).start()
-            self.after(350, receive)
+            self.after(150, receive)
+
+        def _info_open(self):
+            return self._info_win is not None and self._info_win.winfo_exists()
+
+        def _set_check_enabled(self, enabled):
+            if self._info_open():
+                self._info_win.check_button.set_state('normal' if enabled else 'disabled')
 
         def _show_update(self, event=None):
             import dz_updates
             import webbrowser
+            if not getattr(self, '_release', None):
+                return
             if self._update_win is not None and self._update_win.winfo_exists():
                 self._update_win.deiconify()
                 self._update_win.lift()
@@ -5300,6 +5185,7 @@ def run_gui():
             win.lift()
 
         def _show_info(self):
+            import webbrowser
             if self._info_win is not None and self._info_win.winfo_exists():
                 self._info_win.lift()
                 return
@@ -5314,18 +5200,64 @@ def run_gui():
             body.pack(fill='both', expand=True, padx=px(24), pady=px(20))
             tk.Label(body, text='报告模式', font=(FONT, fs(16), 'bold'),
                      bg=p['surface'], fg=p['fg']).pack(anchor='w')
-            tk.Label(body, justify='left', wraplength=px(300), font=(FONT, fs(12)),
+            tk.Label(body, justify='left', wraplength=px(330), font=(FONT, fs(12)),
                      bg=p['surface'], fg=p['muted'],
                      text='缩略图模式：每条素材展示头 / 中 / 尾三帧 + 核心参数，适合快速回看当天拍摄。\n\n'
                           '参数模式：每条素材展示 1 张缩略图 + 详细技术参数，适合后期核对。\n\n'
-                          '两种模式生成的都是同一份 PDF 报告，只是版式不同。'
-                          '\n\n启动时会联网检查版本，每天成功一次。素材、报告和运行日志均不会上传。'
-                     ).pack(anchor='w', pady=(px(10), px(18)))
-            UiButton(body, self, '关闭', win.destroy, kind='ghost', width=88, height=36,
-                     font_size=13).pack(anchor='e')
+                          '常规素材每页可排 8 条。\n较长的标题或参数会自动换行。'
+                          '\n\n启动后每天自动检查一次更新，也可随时手动检查。\n素材、报告和运行日志均不会上传。'
+                     ).pack(anchor='w', pady=(px(10), px(14)))
+            tk.Frame(body, bg=p['rule'], height=1).pack(fill='x', pady=(0, px(12)))
+            about = tk.Frame(body, bg=p['surface'])
+            about.pack(fill='x', pady=(0, px(16)))
+            about.grid_columnconfigure(0, weight=1)
+            tk.Label(about, text='盯帧 ' + APP_DISPLAY_VERSION, font=(FONT, fs(13), 'bold'),
+                     bg=p['surface'], fg=p['fg']).grid(row=0, column=0, sticky='w')
+            tk.Label(about, text='© 2026 江苏听云来影业有限公司', font=(FONT, fs(10.5)),
+                     bg=p['surface'], fg=p['muted']).grid(row=1, column=0, sticky='w', pady=(px(3), 0))
+            links = (('盯帧官网网址', 'https://www.tingyunlai.top/'),
+                     ('GitHub 仓库地址', 'https://github.com/Redo-Cloud/DingZhen'))
+            for index, (text, url) in enumerate(links):
+                link = tk.Label(about, text=text, font=(FONT, fs(11.5)), fg=p['accent'],
+                                bg=p['surface'], cursor=HAND_CURSOR, takefocus=True,
+                                highlightthickness=1, highlightbackground=p['surface'],
+                                highlightcolor=p['accent'])
+                link.grid(row=index, column=1, sticky='e', padx=(px(10), 0), pady=(px(3)*index, 0))
+                for event in ('<Button-1>', '<Return>', '<space>'):
+                    link.bind(event, lambda e, target=url: webbrowser.open(target))
+            status = tk.Label(body, font=(FONT, fs(12)), wraplength=px(330),
+                              bg=p['surface'], fg=p['fg'], anchor='w', justify='left')
+            actions = tk.Frame(body, bg=p['surface'])
+            actions.pack(fill='x')
+            win.check_button = UiButton(actions, self, '检查更新', lambda: self._start_updates(True),
+                                        kind='primary', width=112, height=36, font_size=13)
+            win.check_button.pack(side='left')
+            win.check_button.set_state('disabled' if self._checking_updates else 'normal')
+            UiButton(actions, self, '关闭', win.destroy, kind='ghost', width=88, height=36,
+                     font_size=13).pack(side='right')
             self._info_win = win
-            win.update_idletasks()
-            self._place_center(win, px(352), body.winfo_reqheight() + px(40))
+
+            def refresh_status(*_):
+                value = self._manual_status.get()
+                if value:
+                    status.configure(text=value)
+                    status.pack(before=actions, fill='x', pady=(0, px(10)))
+                else:
+                    status.pack_forget()
+                win.update_idletasks()
+                w = max(px(380), body.winfo_reqwidth() + px(48))
+                h = body.winfo_reqheight() + px(40)
+                if win.winfo_ismapped():
+                    win.geometry(f'{w}x{h}')
+                else:
+                    self._place_center(win, w, h)
+
+            trace = self._manual_status.trace_add('write', refresh_status)
+            def remove_trace(event):
+                if event.widget is win:
+                    self._manual_status.trace_remove('write', trace)
+            win.bind('<Destroy>', remove_trace)
+            refresh_status()
             win.deiconify()
             win.lift()
 
